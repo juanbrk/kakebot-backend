@@ -62,11 +62,13 @@ describe("escapeHtml", () => {
   });
 });
 
-describe("buildDueDate + formatDueDateDayMonth", () => {
+describe("buildDueDate", () => {
   it("ancla el vencimiento a mediodía UTC", () => {
     expect(buildDueDate(2026, 4, 20).toISOString()).toBe("2026-04-20T12:00:00.000Z");
   });
+});
 
+describe("formatDueDateDayMonth", () => {
   it("muestra el mismo día y mes en cualquier huso horario", () => {
     expect(formatDueDateDayMonth(Timestamp.fromDate(buildDueDate(2026, 4, 1)))).toBe("01/04");
   });

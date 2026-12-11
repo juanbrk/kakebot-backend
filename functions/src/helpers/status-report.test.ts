@@ -90,8 +90,11 @@ describe("buildStatusReportText", () => {
   it("omite las secciones vacías", () => {
     const entries: StatusReportEntry[] = [decemberEntry({ name: "Telefono", amount: 10000, dueDay: 5, isPaid: true })];
 
-    expect(buildStatusReportText({ title: "Estado", entries })).toBe(
-      "<b>Estado</b>\n\n<b>Pagados</b>\n• Telefono  $ 10.000,00 ✅"
-    );
+    expect(buildStatusReportText({ title: "Estado", entries })).toBe([
+      "<b>Estado</b>",
+      "",
+      "<b>Pagados</b>",
+      "• Telefono  $ 10.000,00 ✅",
+    ].join("\n"));
   });
 });

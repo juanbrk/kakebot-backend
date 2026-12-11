@@ -1,5 +1,16 @@
 # Session Log
 
+## 2026-12-07 – 2026-12-11: Tests unitarios de los helpers puros
+
+### Completado
+- Vitest en `functions/` (`npm test`), 48 tests en 6 helpers, verdes en UTC y en ART, fuera de `lib/`. CI los corre en cada rama y antes del deploy; probado que un patrón de montos roto los pone en rojo. Tras `/technician-check`, CI también chequea los tipos de los tests y Vitest ignora copias compiladas viejas.
+- Reglas en `shared/testing.md` (qué se testea, fechas, ATDD); `npm test` sumado a workflow, hard-walls y session-protocol.
+- `.nvmrc` con Node 22: con el default de nvm en 24 no había CLI de Firebase y `npm run go` no levantaba los emuladores. QA de `npm run go` OK.
+
+### Pendiente
+- Commit de la memoria (único pendiente del `/audit-pr`, que ya cerró sus menores) y merge a main (a cargo de Juan).
+- Ticket de automatización aparte: hook `vitest related` y skills globales con criterios `[test]`/`[QA]`.
+
 ## 2026-10-19: Solo el total de la venta de USD en el detalle del reporte mensual — completo
 
 ### Completado

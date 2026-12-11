@@ -1,5 +1,16 @@
 # Decisions Log
 
+## 2026-12-07 – 2026-12-11: Tests unitarios con Vitest — solo helpers puros, gate en GitHub Actions, ATDD
+
+- **`"1.500"` = 1,50** (decisión de Juan): un punto sin coma siempre es decimal, como ya decía `conventions.md`. Un test lo fija; sin cambio de código.
+- **Los tests no se excluyen en `tsconfig.json`** sino en un `tsconfig.build.json` aparte (build, `build:watch`, `tsc --watch` de `go.sh`). Excluirlos del `tsconfig.json` los dejaría sin typecheck (Vitest no tipa) y rompería ESLint ("file not included in project").
+- **Ese typecheck tiene que correr en CI** (`npm run typecheck`, `/technician-check` T2): solo el editor lo hacía, y Lint, Vitest y el build no ven los tipos de los tests. **`vitest.config.mts` limita a `src/`** (T1; `.mts` porque `functions/` es CommonJS): un `tsc` pelado deja `*.test.js` viejos en `lib/` y el default de Vitest 5 los correría.
+- **Gate solo en GitHub Actions** (`ci.yml` + `deploy-functions.yml`); el predeploy de `firebase.json` no corre tests.
+- **Alcance:** capa 1 (lógica pura). Services contra el emulador y scenes/handlers quedan sin tests. Por eso la regla nueva es sacar toda decisión de negocio a `helpers/` para poder testearla.
+- **Reglas en `shared/testing.md`**, archivo propio y no una sección de `conventions.md`, porque incluye un proceso (ATDD: criterio de aceptación → test rojo → código), no solo estilo. Los cambios a los skills globales (`/feature`, `/technician-check`, etc.) y un hook de `vitest related` van en un ticket de automatización aparte: esos skills los usan todos los repos.
+- **Node 22 fijado en `.nvmrc`** (igual que `engines` y CI): nvm instala los paquetes globales por versión, y con el default en 24 no existía el CLI de Firebase.
+- **Bug latente documentado, no arreglado:** `stripLinePrefix` borra un monto al inicio de una línea bulk (`"100 Pan"` falla). Un test de `bulk-parse.test.ts` fija el comportamiento actual.
+
 ## 2026-10-19: El detalle del reporte mensual deja de listar cada venta de USD
 
 La sección `VENTA DE USD` del detalle queda solo con su encabezado (total USD → total ARS): con muchas ventas en el mes, las líneas individuales tapaban el resto del mensaje. Ver ventas una por una queda para un acceso propio, en un ticket aparte. Riesgo aceptado (TICKET.md T1): ese desglose era la única forma de ver en el bot cada venta, y `usd_sales` no se puede listar, editar ni borrar — una venta mal cargada infla el "Resultado del mes" sin pista visible, así que el acceso nuevo es un control de datos, no una comodidad.

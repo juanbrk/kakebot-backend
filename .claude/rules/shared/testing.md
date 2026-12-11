@@ -78,6 +78,7 @@ Los criterios de UI o de Firestore (capas 2 y 3) se siguen validando en QA con b
 
 **Bugs:** primero un test que reproduce el error y falla; después el fix. El test queda como guardia.
 
-**Comportamiento raro que no se arregla en el ticket:** un test fija el comportamiento actual,
-nombrando la entrada de Diferido en `TICKET.md` (ej. `stripLinePrefix` en `bulk-parse.test.ts`).
-Cuando se arregle, ese test cambia junto con el código.
+**Comportamiento raro que no se arregla en el ticket:** un test fija el comportamiento actual y
+su `it` cita la decisión de `memory-decisions.md` que lo registra (ej. `stripLinePrefix` en
+`bulk-parse.test.ts`: `(bug latente, decisión 2026-12-07)`). No citar `TICKET.md`: está en el
+gitignore y desaparece con el worktree. Cuando se arregle, ese test cambia junto con el código.

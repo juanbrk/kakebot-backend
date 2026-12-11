@@ -24,7 +24,7 @@ describe("stripLinePrefix", () => {
     expect(stripLinePrefix("- Pan 100")).toBe("Pan 100");
   });
 
-  it("también se come un monto al inicio de la línea (TICKET.md D1)", () => {
+  it("también se come un monto al inicio de la línea (bug latente, decisión 2026-12-07)", () => {
     expect(stripLinePrefix("100 Pan")).toBe("Pan");
   });
 });
@@ -41,7 +41,7 @@ describe("parseBulkLines", () => {
     expect(result.failedLines).toEqual(["sin monto"]);
   });
 
-  it("una línea con el monto al inicio falla en bulk, aunque suelta se parsee (TICKET.md D1)", () => {
+  it("una línea con el monto al inicio falla en bulk, aunque suelta se parsee (bug latente, decisión 2026-12-07)", () => {
     const result = parseBulkLines("100 Pan\nLeche 350");
 
     expect(result.parsed).toEqual([{ description: "Leche", amount: 350 }]);
