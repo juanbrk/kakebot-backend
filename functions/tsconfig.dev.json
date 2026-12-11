@@ -1,6 +1,5 @@
 {
   "include": [
-    ".eslintrc.js",
-    "vitest.config.ts"
+    ".eslintrc.js"
   ]
 }
