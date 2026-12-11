@@ -12,7 +12,7 @@ Constraints that must never be violated.
 - NEVER deploy directly to kakebot production without testing on botitio_testitoBot first
 - **Testing does NOT require a real deploy**: `npm run go` (desde `functions/`) → Test (botitio_testitoBot) → "Set polling" corre el bot real contra el token de test por long-polling, con logs en vivo en la terminal. Usar esto para QA — reservar un deploy real solo para validar específicamente el transporte webhook. Ver `shared/workflow.md`.
 - NEVER force push to main
-- ALWAYS run `npm run build` + `npm run lint` before deploy
+- ALWAYS run `npm run build` + `npm run lint` + `npm test` before deploy (CI also blocks the deploy if a test fails)
 - ALWAYS check which environment is active before suggesting deploy:
   - Run `bash scripts/switch-env.sh status` to verify — **not** an npm script (`npm run env:status` does not exist)
   - Explicitly tell the user: "Vas a deployar a TEST/PROD, confirmar?"
