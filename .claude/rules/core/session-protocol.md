@@ -8,7 +8,7 @@
 ## During Session
 - Update memory files AS YOU GO when learning something new
 - Mark completed tasks immediately in todo list
-- Test changes with `npm run build` + `npm run lint` before suggesting deploy
+- Test changes with `npm run build` + `npm run lint` + `npm test` before suggesting deploy
 
 ## On Session End
 - Update `shared/memory-sessions.md` with work completed

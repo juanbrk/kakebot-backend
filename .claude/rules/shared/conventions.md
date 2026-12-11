@@ -172,6 +172,11 @@ function createCard({
   (`function getDb() { return admin.firestore(); }`) because Firebase CLI
   analyzes modules before `initializeApp()` runs
 
+## Tests
+
+Reglamento completo en `shared/testing.md`. Toda lógica pura nueva va en `helpers/` con su
+`*.test.ts` al lado; los criterios de aceptación de lógica pura se escriben primero como test (ATDD).
+
 ## WizardScene
 
 Reglamento completo en `shared/wizard-scenes.md`. Cubre estructura del archivo, naming, cursor guards, entry points con `entryArgs`, invalid input handling, UX (breadcrumbs prohibidos dentro del scene), logging, `scene.leave()` ordering y checklist pre-PR. Toda escena nueva o migrada debe cumplirlo.
