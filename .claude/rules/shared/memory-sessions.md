@@ -8,7 +8,7 @@
 - `.nvmrc` con Node 22: con el default de nvm en 24 no había CLI de Firebase y `npm run go` no levantaba los emuladores. QA de `npm run go` OK.
 
 ### Pendiente
-- Commit de la memoria (único pendiente del `/audit-pr`, que ya cerró sus menores) y merge a main (a cargo de Juan).
+- Merge a main (a cargo de Juan). `/audit-pr` cerrado en APPROVE: sus hallazgos se resolvieron en la rama.
 - Ticket de automatización aparte: hook `vitest related` y skills globales con criterios `[test]`/`[QA]`.
 
 ## 2026-10-19: Solo el total de la venta de USD en el detalle del reporte mensual — completo
