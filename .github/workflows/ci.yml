@@ -25,6 +25,9 @@ jobs:
       - name: Lint
         run: npm run lint --prefix functions
 
+      - name: Typecheck
+        run: npm run typecheck --prefix functions
+
       - name: Test
         run: npm test --prefix functions
 

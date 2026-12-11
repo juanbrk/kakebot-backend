@@ -54,6 +54,15 @@ dígitos o más (`12.345,67`), que no dependen de cómo agrupe 4 dígitos una ve
 `tsc --watch` de `npm run go`, así que `lib/` nunca recibe un `*.test.js`. Un script nuevo que
 compile para deployar tiene que usar `-p tsconfig.build.json`.
 
+Vitest no chequea tipos y el build excluye los tests, así que `ci.yml` tiene un paso propio
+`npm run typecheck` (`tsc --noEmit -p tsconfig.json`): sin él, un fixture desfasado de su
+interfaz pasaría en verde.
+
+`vitest.config.ts` limita la búsqueda a `src/**/*.test.ts`. Un `tsc` pelado (sin `-p`) usa
+`tsconfig.json` y deja `*.test.js` en `lib/`, que `tsc` nunca limpia; sin ese `include`, Vitest
+los correría junto con los de `src/`. `vitest.config.ts` figura en `tsconfig.dev.json` para que
+ESLint lo pueda parsear.
+
 ## ATDD — criterio de aceptación → test
 
 Para un ticket (`/feature`, `/bug`, `/improvement`, `/techdebt`):

@@ -8,6 +8,7 @@
     "build": "tsc -p tsconfig.build.json",
     "build:watch": "tsc -p tsconfig.build.json --watch",
     "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "go": "bash ../scripts/go.sh",
     "shell": "npm run build && firebase functions:shell",
     "start": "npm run shell",
