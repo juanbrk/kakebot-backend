@@ -33,7 +33,7 @@ A production-ready PreToolUse hook that validates two critical TypeScript patter
 **Files**:
 - `.claude/hooks/param-patterns-hook.md` — Complete hook documentation
 - `.claude/rules/shared/conventions.md` — New section: "Destructuring in Signature, Not in Body"
-- `.claude/rules/shared/memory-decisions.md` — Entry 2026-04-08 (decision log)
+- `.claude/memory/memory-decisions.md` — Entry 2026-04-08 (decision log)
 
 ### 3. Test Results
 ```
@@ -121,7 +121,7 @@ function externalLib({ x }: { x: string }) { }
 - **Activation guide**: `.claude/hooks/param-patterns-hook.md`
 - **Pattern rules**: `.claude/rules/shared/conventions.md` (section: "Destructuring in Signature, Not in Body")
 - **Architecture**: `.claude/rules/shared/types-architecture.md`
-- **Decision log**: `.claude/rules/shared/memory-decisions.md` (entry: 2026-04-08)
+- **Decision log**: `.claude/memory/memory-decisions.md` (entry: 2026-04-08)
 
 ---
 

@@ -3,7 +3,7 @@
 Standard for creating and migrating `Scenes.WizardScene` in KakeBot. Hook `check-wizard-scene.js` enforces structural checks; the checklist (§16) covers the rest.
 
 **Gold standard:** `tax.scene.ts`. **Exception:** its internal breadcrumbs are tech debt — don't replicate.
-**Code examples & deep dives:** `wizard-scenes-rationale.md` (same §numbers).
+**Code examples & deep dives:** `.claude/docs/wizard-scenes-rationale.md` (same §numbers).
 
 ---
 
@@ -68,7 +68,7 @@ Todo step que muestra un teclado inline y espera callback DEBE tener un `stepGua
 - El callback del botón se matchea por `scene.action()` (independiente del cursor) y decide si llamar `next()` o `selectStep(N)`.
 - Si el usuario manda texto mientras el teclado está activo, el step de guarda re-presenta el teclado. El cursor no avanza.
 
-> Code example: `wizard-scenes-rationale.md` §3
+> Code example: `.claude/docs/wizard-scenes-rationale.md` §3
 
 ---
 
@@ -79,7 +79,7 @@ Todo step que muestra un teclado inline y espera callback DEBE tener un `stepGua
 - `ctx.wizard.next()`: avanza linealmente. `ctx.wizard.selectStep(N)`: salta directo
 - Jump constants: `const AMOUNT_STEP = 5` — UPPER_SNAKE_CASE, `_STEP` suffix
 
-> Code example: `wizard-scenes-rationale.md` §4
+> Code example: `.claude/docs/wizard-scenes-rationale.md` §4
 
 ---
 
@@ -100,7 +100,7 @@ Prohibido: re-presentar solo el teclado sin texto contextual.
 - Si `stepInit` tiene routing condicional, el case 0 replica esa lógica
 - Default case: vacío (`break`)
 
-> Code example: `wizard-scenes-rationale.md` §6
+> Code example: `.claude/docs/wizard-scenes-rationale.md` §6
 
 ---
 
@@ -122,7 +122,7 @@ Todo action handler DEBE empezar con `await ctx.answerCbQuery()` — primera lí
 
 **Archivos como input primario** (ej. `doc-router.scene.ts`): si el cursor está en rango válido, actualizar state y re-presentar el prompt sin texto de error. El rango debe incluir el cursor de entrada (0), porque `scene.enter()` corre el composer **antes** que el step runner sobre el mismo update.
 
-> Deep dive & gotcha del composer: `wizard-scenes-rationale.md` §7
+> Deep dive & gotcha del composer: `.claude/docs/wizard-scenes-rationale.md` §7
 
 ---
 
@@ -148,7 +148,7 @@ Izquierda: negativa (Cancelar, Volver, Omitir). Derecha: positiva (Confirmar, Co
 
 Dos requisitos simultáneos: (1) **funnel único** al builder que lee el state en cada llamada, y (2) **guard en el action handler** que re-valida la condición contra el state actual — los botones de mensajes anteriores siguen clickeables.
 
-> Code example: `wizard-scenes-rationale.md` §8
+> Code example: `.claude/docs/wizard-scenes-rationale.md` §8
 
 ---
 
@@ -184,7 +184,7 @@ Regla: **write-then-edit → `editOrReply`**. Si la edición falla, cae a `ctx.r
 
 `CARD_STMT_SCENE_ID`, `SERVICE_SCENE_ID`, `TAX_SCENE_ID` se entran solo desde `bot.action(...)`. Si se agrega una ruta por texto, `replyOrEdit`/`editOrReply` en `stepInit` mandarán un mensaje nuevo en vez de editar → dos teclados simultáneos. Neutralizar el teclado anterior antes de entrar.
 
-> Deep dives: `wizard-scenes-rationale.md` §9
+> Deep dives: `.claude/docs/wizard-scenes-rationale.md` §9
 
 ---
 
@@ -204,7 +204,7 @@ Si el último output muestra un teclado o prompt de archivo, el scene debe segui
 
 **Señal de alarma**: teclado + `scene.leave()` en la misma función = siguiente input sin capturar.
 
-> Code examples: `wizard-scenes-rationale.md` §10
+> Code examples: `.claude/docs/wizard-scenes-rationale.md` §10
 
 ---
 
@@ -352,4 +352,4 @@ Antes de abrir un PR que crea o modifica un `*.scene.ts`, verificar **cada ítem
 
 Un scene puede escribir a la sesión Firestore y llamar `leave()` para que un handler global continúe. Campos escritos deben permanecer en `Session` hasta que el handler legacy se migre. Al migrar, el bridge se vuelve obsoleto.
 
-> Code example & rules: `wizard-scenes-rationale.md` §17
+> Code example & rules: `.claude/docs/wizard-scenes-rationale.md` §17

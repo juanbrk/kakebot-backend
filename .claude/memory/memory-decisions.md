@@ -1,5 +1,9 @@
 # Decisions Log
 
+## 2026-12-11 – 2026-12-12: `/audit-pr` lee el checklist del proyecto; 4 personas; historial fuera de `rules/`
+
+`/audit-pr` global es un esqueleto que revisa contra `.claude/review-checklist.md` de cada repo; sin checklist avisa y corta en vez de inventar uno. El de kakebot cubre solo lo que los hooks no ven, porque los hooks corren sobre las ediciones de Claude y no sobre lo que Juan escribe a mano. El ruteo a TICKET.md vive solo en `~/.claude/shared/ticket-md.md`. Personas: Implementer, Investigator (absorbe Technician), Planner (absorbe Strategist), Inventor, con fuente única en `~/.claude/commands/`. `memory-*.md` pasan a `.claude/memory/` y el rationale de escenas a `.claude/docs/`; en `rules/` queda `decisions-index.md`, que se mantiene a mano junto con cada decisión (riesgo de drift aceptado, mitigado en `/commit`, `/compact-current` y `/mem-consolidate`). geoto-application (`~/Documents/GeoAutomation/`) es el proyecto React y el de medición a la vez: ya tenía `/audit-pr` propio (no se migra) y recibe Surveyor con citas `file#symbol`.
+
 ## 2026-10-19: El detalle del reporte mensual deja de listar cada venta de USD
 
 La sección `VENTA DE USD` del detalle queda solo con su encabezado (total USD → total ARS): con muchas ventas en el mes, las líneas individuales tapaban el resto del mensaje. Ver ventas una por una queda para un acceso propio, en un ticket aparte. Riesgo aceptado (TICKET.md T1): ese desglose era la única forma de ver en el bot cada venta, y `usd_sales` no se puede listar, editar ni borrar — una venta mal cargada infla el "Resultado del mes" sin pista visible, así que el acceso nuevo es un control de datos, no una comodidad.
@@ -40,6 +44,8 @@ Diseño:
 
 Plan de commits en TICKET.md (C1–C7).
 ## 2026-09-28: Personas se leen on demand desde el global; revisión con subagente `reviewer`
+
+⚠️ La parte de personas fue superada el 2026-12-12 (entrada de arriba): ya no existe `~/.claude/personas/`. El subagente `reviewer` sigue vigente.
 
 - `.claude/rules/personas/` se eliminó: se cargaba en cada sesión (~18 KB) aunque no se usara,
   y ya había divergido de `~/.claude/personas/` (le faltaban `surveyor` y una regla de

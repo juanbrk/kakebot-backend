@@ -2,8 +2,8 @@
 
 You are running `/mem-consolidate` for the KakeBot project.
 
-**Scope**: Only modify files in `.claude/memory/`, `.claude/rules/shared/memory-sessions.md`,
-and `.claude/rules/shared/memory-decisions.md`. Read the project code as needed,
+**Scope**: Only modify files in `.claude/memory/` (`MEMORY.md`, `memory-sessions.md`,
+`memory-decisions.md`) and `.claude/rules/shared/decisions-index.md`. Read the project code as needed,
 but do NOT modify any source files under `functions/`.
 
 ---
@@ -23,8 +23,8 @@ Check if `.claude/memory/.dream-lock` exists.
 Read the following files and record their **exact line count** before any changes:
 
 1. `.claude/memory/MEMORY.md`
-2. `.claude/rules/shared/memory-sessions.md`
-3. `.claude/rules/shared/memory-decisions.md`
+2. `.claude/memory/memory-sessions.md`
+3. `.claude/memory/memory-decisions.md`
 4. `~/.claude/projects/-Users-juan-freelance-Documents-proyectos-kakebot-backend/memory/MEMORY.md`
 
 List all `.md` files in `.claude/memory/` (prior consolidations may have created topic files).
@@ -49,7 +49,7 @@ For dead references: quickly check if the referenced file still exists before fl
 
 ## STEP 4 — Consolidate Sessions
 
-In `.claude/rules/shared/memory-sessions.md`:
+In `.claude/memory/memory-sessions.md`:
 
 **Keep the 5 most recent sessions in full (unchanged).**
 
@@ -64,9 +64,10 @@ Remove the body of collapsed entries entirely. Do not add any new header section
 
 ## STEP 5 — Consolidate Decisions
 
-In `.claude/rules/shared/memory-decisions.md`:
+In `.claude/memory/memory-decisions.md`:
 
 - **Remove** any decision that is explicitly superseded by a later entry (note the supersession date in the surviving entry if relevant)
+- **Sync** `.claude/rules/shared/decisions-index.md`: delete the line of every removed decision, add a line for any surviving decision that is missing one (skip decisions already written into another `rules/` file)
 - **Merge** two entries that cover the same topic into one, keeping the most recent date
 - **Replace** all relative dates with absolute dates (use today's date: 2026-04-15 for any "current" or "today" references)
 - **Remove** historical context that is no longer actionable — e.g., "we tried X but it failed" once X has been fully resolved. Keep the resolution, remove the journey.

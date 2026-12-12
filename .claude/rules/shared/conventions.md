@@ -147,13 +147,7 @@ function createCard({
   export type StatementCurrency = "ars" | "usd" | "both";
   export type PendingFileType = "photo" | "pdf";
   ```
-- Current named types in `types/index.ts`: `CategoryType`, `PendingFileType`, `CreditCardProcessor`, `StatementCurrency`, `SessionState` (and its sub-types per flow).
-
-### Session State Typing
-- `Session.state` uses `SessionState`, which is a union of flow-specific sub-types:
-  `ExpenseSessionState | CategorySessionState | ServiceSessionState | DocSessionState | InvoiceSessionState | ReceiptSessionState | IncomeSessionState | CardSessionState`
-- When adding a new flow, add a new `XxxSessionState` sub-type and include it in `SessionState`.
-- When adding a new session field that holds a domain value (e.g. a processor, a currency), add a named type for it alongside the field.
+- Current named types in `types/index.ts`: `CategoryType`, `PendingFileType`, `CreditCardProcessor`, `StatementCurrency`.
 
 ## ESLint Rules
 - Double quotes
@@ -190,57 +184,19 @@ Reglamento completo en `shared/wizard-scenes.md`. Cubre estructura del archivo, 
   - Right: confirm, continue, create (positive/affirmative actions)
 
 ## Project Structure
-```
-functions/src/
-├── index.ts                        # Cloud Function exports (entry point)
-├── dev.ts                          # Local dev (polling mode)
-├── bot/
-│   ├── telegram.ts                 # Orchestrator: creates bot, registers middleware + handlers
-│   ├── middleware/
-│   │   └── auth.ts                 # Telegraf auth middleware (isAuthorizedUser)
-│   ├── handlers/
-│   │   ├── start.ts                # /start command
-│   │   ├── menu.ts                 # /menu command
-│   │   ├── expense.ts              # confirm/cancel actions (single expense)
-│   │   ├── bulk.ts                 # bulk_confirm/bulk_cancel actions
-│   │   ├── report.ts               # /reporte + menu_reporte action
-│   │   ├── report-history.ts       # report history nav + retroactive registration
-│   │   ├── income.ts               # income registration flow
-│   │   ├── categorize.ts           # /categorizar + menu_categorizar + cat_* actions
-│   │   ├── service.ts              # service CRUD + installment actions
-│   │   ├── invoice.ts              # invoice photo/PDF upload flow
-│   │   ├── receipt-direct.ts       # direct receipt attachment flow
-│   │   ├── card.ts                 # credit card + statement actions
-│   │   ├── photo.ts                # on("photo") / on("document") dispatcher
-│   │   └── text.ts                 # on("text") central dispatcher
-│   └── keyboards/
-│       ├── category.ts             # buildCategoryKeyboard, buildExpensePromptText
-│       ├── service.ts              # service keyboards
-│       ├── invoice.ts              # invoice + receipt keyboards
-│       ├── pagination.ts           # buildTwoColumnRows, buildPaginatedKeyboardRows — shared 2-column (paginated) grid
-│       ├── period.ts               # buildYearSelectorKeyboard — year step of year → month history
-│       └── report.ts               # buildReportMonthListKeyboard — month step of Reportes → Anteriores
-├── services/
-│   ├── db.ts                       # getDb() lazy Firestore getter
-│   ├── session.service.ts          # Session CRUD + emptySessionForPartial
-│   ├── expense.service.ts          # saveExpense, saveBulkExpenses
-│   ├── income.service.ts           # saveIncome, getMonthlyIncomes
-│   ├── category.service.ts         # Category CRUD, categorization flow logic
-│   ├── service.service.ts          # Service + installment CRUD
-│   ├── card.service.ts             # Credit card + statement CRUD
-│   ├── storage.service.ts          # GCS file upload (receipts, statements)
-│   └── report.service.ts           # generateMonthlyReport, getPastMonthsWithData
-├── helpers/
-│   ├── parse-amount.ts             # Argentine amount parsing + expense message parsing
-│   ├── format.ts                   # formatARS, MONTH_NAMES, buildBackdatedTimestamp
-│   ├── breadcrumb.ts               # buildBreadcrumb — navigation path display
-│   ├── telegram.ts                 # replyOrEdit + editOrReply — ONLY allowed message-edit helpers
-│   ├── period.ts                   # getYear, getAvailableYears, getItemsForYearDesc, hasMultipleYears, getUpcomingMonths
-│   └── bulk-parse.ts               # Bulk message parsing + text builders
-├── types/index.ts                  # TypeScript interfaces
-├── middleware/auth.ts               # Express auth middleware (unused by bot)
-└── routes/                          # API routes (reserved for future)
-```
+
+One folder per role under `functions/src/` — list the folder for current files, don't trust a copy here:
+
+| Folder | Holds |
+|---|---|
+| `bot/telegram.ts` | Orchestrator only: creates the bot, registers middleware, scenes and handlers |
+| `bot/handlers/` | One file per feature (`bot.action`/`command` handlers, `text.ts`/`photo.ts` dispatchers) |
+| `bot/scenes/` | One `*.scene.ts` per WizardScene flow (`wizard-scenes.md`) |
+| `bot/keyboards/` | Keyboard builders, one file per domain |
+| `bot/middleware/` | Telegraf middleware (`auth.ts`) |
+| `services/` | Firestore/GCS operations, one `[domain].service.ts` per domain; `db.ts` = lazy `getDb()` |
+| `helpers/` | Pure functions (format, parsing, period, breadcrumb, `telegram.ts` edit helpers) |
+| `types/` | One `[entity].types.ts` per entity (`types-architecture.md`) |
 
 ## Decimal Input Parsing
 
