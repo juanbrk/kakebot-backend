@@ -8,9 +8,6 @@
 - Historial y rationale fuera de `rules/` + índice de decisiones: `rules/` bajó de 193 a 96 KB.
 - Verificado en sesión nueva: `/audit-pr` marca la query sin índice y no el `process.env`; personas responden bien. `/audit-pr` de la rama: APPROVE.
 
-### Pendiente
-- Commit del resto de kakebot (checklist, índice, este log) y de geoto (`techDebt/surveyor-project-command`), a cargo de Juan.
-
 ## 2026-10-19: Solo el total de la venta de USD en el detalle del reporte mensual — completo
 
 ### Completado
