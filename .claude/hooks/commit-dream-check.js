@@ -16,7 +16,7 @@ const path = require("path");
 const { runGit, resolveRoot } = require("./git-utils");
 
 const STATE_FILE_REL = [".claude", "dream-state.json"];
-const MEM_SESSIONS_FILE_REL = [".claude", "rules", "shared", "memory-sessions.md"];
+const MEM_SESSIONS_FILE_REL = [".claude", "memory", "memory-sessions.md"];
 
 const DEFAULT_STATE = {
   commit_count: 0,

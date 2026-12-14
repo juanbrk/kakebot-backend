@@ -153,7 +153,7 @@ Script `check-param-patterns.js` creado y testeado. Detecta:
 - Inline type annotations: `}: {` en firmas de funciones
 - Body destructuring: `const { } = params;` en cuerpo de función
 
-Documentado en `.claude/hooks/PHASE-5-SUMMARY.md`.
+Regla: `.claude/rules/shared/conventions.md` → "Destructuring in Signature, Not in Body".
 
 ---
 

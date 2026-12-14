@@ -46,8 +46,15 @@ Before you answer, list what you'd need to know that I haven't told you.
 | `shared/environment-secrets.md` | Syncing `.env` changes to Google Cloud Secrets before deploy |
 | `shared/types-architecture.md` | Types per entity: file structure, migration rules, pending items |
 | `shared/reports-menu.md` | Reports menu structure, breadcrumbs, how to add new reports |
-| `shared/memory-decisions.md` | Past decisions for consistency |
-| `shared/memory-sessions.md` | Rolling summary of recent work |
+| `shared/decisions-index.md` | Active decisions, one line each (detail in `.claude/memory/memory-decisions.md`) |
+
+## History (not auto-loaded — read on demand)
+
+| File | What it covers |
+|------|---------------|
+| `.claude/memory/memory-decisions.md` | Full decision log, with rationale |
+| `.claude/memory/memory-sessions.md` | Rolling summary of recent work |
+| `.claude/docs/wizard-scenes-rationale.md` | Code examples and deep dives for `wizard-scenes.md` |
 
 ## Auto-Update Memory (MANDATORY)
 
@@ -57,31 +64,19 @@ Before you answer, list what you'd need to know that I haven't told you.
 |---------|--------|
 | User shares a fact about themselves | → Update `core/user-profile.md` |
 | User states a preference | → Update `core/user-profile.md` |
-| A decision is made | → Update `shared/memory-decisions.md` with date |
-| Completing substantive work | → Add to `shared/memory-sessions.md` |
+| A decision is made | → Full entry in `.claude/memory/memory-decisions.md` with date **+ one line in `shared/decisions-index.md`** (delete the line of any decision it supersedes) |
+| Completing substantive work | → Add to `.claude/memory/memory-sessions.md` |
 | Fix or workaround discovered | → Update relevant rule file |
 
 **Skip:** Quick factual questions, trivial tasks with no new info.
 
 **DO NOT ASK. Just update the files when you learn something.**
 
-## Persona System
+## Personas
 
-Cognitive modes that adjust how I think and respond. Each persona has
-explicit behavioral rules — not just descriptions.
+Global, read on demand: `~/.claude/commands/{implementer,investigator,planner,inventor}.md` (default: Implementer, silent). Invoke with `/name` or `PERSONA: Name`. Never copy them into `.claude/rules/`.
 
-- **Reference index:** `~/.claude/personas/README.md` (global, single source of truth)
-- **Individual files:** `~/.claude/personas/[category]/[name].md`
-- **Invoke:** `PERSONA: [Name]` at the start of any message
-- **Default:** Implementer (silent, no acknowledgment)
-
-Persona files are read **on demand**, only when a `PERSONA:` trigger appears. Never copy
-them into `.claude/rules/`: everything there is auto-loaded into every session, and
-copies drift (the old project copy did).
-
-**Subagents** (global, read-only, `~/.claude/agents/`): `investigator` for isolated
-root-cause work, and `reviewer`, which gives a fresh-eyes review inside `/technician-check`
-and `/audit-pr`.
+**Review:** `/audit-pr` reviews against `.claude/review-checklist.md` — update it when a rule that hooks can't enforce is added or changes.
 
 ## Memory Management (/mem-consolidate)
 
@@ -96,8 +91,9 @@ HEAD against the last-seen commit) when:
 - `memory-sessions.md` exceeds 300 lines or 30KB
 
 **What it consolidates:**
-- `.claude/rules/shared/memory-sessions.md` — keeps 5 most recent sessions in full, collapses older ones
-- `.claude/rules/shared/memory-decisions.md` — removes superseded decisions, fixes relative dates
+- `.claude/memory/memory-sessions.md` — keeps 5 most recent sessions in full, collapses older ones
+- `.claude/memory/memory-decisions.md` — removes superseded decisions, fixes relative dates
+- `.claude/rules/shared/decisions-index.md` — kept in sync with the decisions that survive
 - `.claude/memory/MEMORY.md` — verifies facts are current
 - `~/.claude/projects/.../memory/MEMORY.md` — removes duplicates of CLAUDE.md content
 
