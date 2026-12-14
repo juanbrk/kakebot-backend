@@ -78,15 +78,20 @@ escrita o deja un flujo trabado · **m** = mejora menor.
 - Comentarios solo para reglas de negocio no obvias o workarounds; sin código comentado.
 - Si el diff cambia una convención, el `rules/` correspondiente se actualiza en el mismo diff.
 
+### Lo que bloquean los hooks, solo en ediciones de Claude
+Los hooks no corren sobre código escrito a mano, así que estos ítems se revisan igual. Si el
+diff es todo de Claude, el hook ya los frenó y no hace falta mirarlos de nuevo.
+- `ctx.editMessageText` pelado en `bot/handlers/` o `bot/scenes/` (`check-raw-edit-message.js`):
+  tira ante cualquier fallo; después de un write se pierde la confirmación → **M**.
+- Estructura de escena (`check-wizard-scene.js`): `SCENE_ID` con sufijo `-wizard`, `CANCEL_REGEX`
+  canónico, `scene.hears(CANCEL_REGEX, ...)` y `scene.on("photo"/"document")` registrados. Sin
+  ellos el usuario queda atrapado en la escena → **M**.
+- Caracteres de árbol (`├─`, `└─`) en listas (`check-list-bullets.js`) → **m**.
+- Tipos inline en parámetros, destructuring en el cuerpo (`check-param-patterns.js`) o más de 3
+  parámetros posicionales (`check-session-params.js`) → **m**.
+
 ## Do not review
 
-Ya lo bloquean los hooks o el compilador; no gastar hallazgos en esto salvo que el build/lint de
-arriba falle:
-- Caracteres de árbol (`├─`, `└─`) en listas — `check-list-bullets.js`.
-- Tipos inline en parámetros y destructuring en el cuerpo — `check-param-patterns.js`.
-- Más de 3 parámetros posicionales — `check-session-params.js`.
-- Estructura de escena: imports, `SCENE_ID`, `CANCEL_REGEX`, `scene.hears`/`on`, prefijos de
-  nombres, export — `check-wizard-scene.js`.
-- `ctx.editMessageText` pelado en handlers/scenes — `check-raw-edit-message.js`.
-- Tipos y estilo (comillas, indentación, largo de línea) — `tsc` y ESLint.
-- Lectura de `.env*` — `protect-sensitive-files.js`.
+Ya lo cubren `tsc` y ESLint, que corren sobre todo el código en los mechanical checks de arriba:
+- Errores de tipos.
+- Estilo: comillas, indentación, largo de línea, espaciado.

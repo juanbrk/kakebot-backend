@@ -1,14 +1,15 @@
 # Session Log
 
-## 2026-12-11 – 2026-12-12: `/audit-pr` con checklist por proyecto, personas reducidas, historial fuera de `rules/` — en curso
+## 2026-12-11 – 2026-12-14: `/audit-pr` con checklist por proyecto, personas reducidas, historial fuera de `rules/`
 
 ### Completado
 - `/audit-pr` global reescrito como esqueleto (30 → 5 KB) que revisa contra `.claude/review-checklist.md`; checklist de kakebot escrito. Ruteo a TICKET.md centralizado en `ticket-md.md`.
 - Personas de 9 a 4, una sola fuente; Surveyor movido a geoto (rama `techDebt/surveyor-project-command`). Cobertura del checklist de geoto verificada sin cambios.
 - Historial y rationale fuera de `rules/` + índice de decisiones: `rules/` bajó de 193 a 96 KB.
+- Verificado en sesión nueva: `/audit-pr` marca la query sin índice y no el `process.env`; personas responden bien. `/audit-pr` de la rama: APPROVE.
 
 ### Pendiente
-- Commits (kakebot, geoto, y opcionalmente `~/.claude`) a cargo de Juan; después V2 (rama de prueba con `/audit-pr`) y V3 (sesión nueva).
+- Commit del resto de kakebot (checklist, índice, este log) y de geoto (`techDebt/surveyor-project-command`), a cargo de Juan.
 
 ## 2026-10-19: Solo el total de la venta de USD en el detalle del reporte mensual — completo
 

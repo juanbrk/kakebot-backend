@@ -5,7 +5,7 @@ Decisión nueva → entrada completa allá + una línea acá. Decisión superada
 
 - **2026-12-12** `/audit-pr` revisa contra `.claude/review-checklist.md` (actualizarlo cuando cambia una regla que los hooks no ven); personas: 4, fuente única `~/.claude/commands/`.
 - **2026-10-19** Detalle del reporte mensual: VENTA DE USD solo con el total; ver cada venta queda para un acceso propio.
-- **2026-09-28** Adjuntar factura/comprobante directo: siempre selector de mes (actual + 2, sin el archivo del flujo); un solo selector vigente (`monthPickerMessageId`).
+- **2026-09-28** Adjuntar factura/comprobante directo: siempre selector de mes (actual + 2, sin el archivo del flujo); un solo selector vigente (`monthPickerMessageId`); en `invoice.scene.ts` los guards de mes no reenvían el teclado (excepción a `wizard-scenes.md` §3).
 - **2026-09-09** "Marcar como pagado" en detalle de tarjeta reusa `card_stmt_pay:`; va en fila 2 (irreversible, sin unmark).
 - **2026-09-07** Resultado del mes suma la venta de USD; la línea VENTA DE USD se arma a mano, no con `buildUsdSuffix`.
 - **2026-08-28** `/ventausd` → colección `usd_sales`; sufijos bimonetarios concatenados con `buildUsdSuffix`; piso USD 500 solo para lecturas inferidas.
