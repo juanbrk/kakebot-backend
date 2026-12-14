@@ -4,6 +4,7 @@ Una línea por decisión vigente que no vive ya en otro archivo de `rules/`. Det
 Decisión nueva → entrada completa allá + una línea acá. Decisión superada → se borra su línea.
 
 - **2026-12-12** `/audit-pr` revisa contra `.claude/review-checklist.md` (actualizarlo cuando cambia una regla que los hooks no ven); personas: 4, fuente única `~/.claude/commands/`.
+- **2026-12-07** Tests con Vitest solo para helpers puros (lógica de negocio → `helpers/`); excluidos del build vía `tsconfig.build.json`, no de `tsconfig.json`; gate solo en GitHub Actions; Node 22 en `.nvmrc`. Reglas en `shared/testing.md`.
 - **2026-10-19** Detalle del reporte mensual: VENTA DE USD solo con el total; ver cada venta queda para un acceso propio.
 - **2026-09-28** Adjuntar factura/comprobante directo: siempre selector de mes (actual + 2, sin el archivo del flujo); un solo selector vigente (`monthPickerMessageId`); en `invoice.scene.ts` los guards de mes no reenvían el teclado (excepción a `wizard-scenes.md` §3).
 - **2026-09-09** "Marcar como pagado" en detalle de tarjeta reusa `card_stmt_pay:`; va en fila 2 (irreversible, sin unmark).

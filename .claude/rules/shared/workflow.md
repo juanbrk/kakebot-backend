@@ -7,11 +7,15 @@
 
 ### 1. Develop (local)
 ```bash
+nvm use          # Node 22, desde .nvmrc (raíz del repo) — mismo que engines y CI
 cd functions
 npm run build    # Verify TypeScript compiles
 npm run lint     # Verify ESLint passes
+npm test         # Unit tests (Vitest) — ver shared/testing.md
 npm run go       # → Test (botitio_testitoBot) → Set polling
 ```
+⚠️ El CLI de Firebase es un paquete global de npm, y nvm instala los globales **por versión de Node**. Con otra versión activa (ej. el `default` de nvm en 24), `npm run go` falla con `firebase: command not found`; en "Set polling" el emulador no levanta y el bot tira `ECONNREFUSED ::1:8080` en cada mensaje. Salida: `nvm use`.
+
 `npm run go` → **Test (botitio_testitoBot)** ofrece tres modos:
 - **Set polling** (uso diario): build + `tsc --watch` + `node --watch lib/dev.js`, más emulador Firestore/Storage — corre el bot real (`bot/telegram.ts`) contra la API de Telegram por long-polling con el token de test, logs en vivo en la misma terminal, sin ningún deploy.
 - **Iniciar emuladores**: solo Firestore + Storage, sin bot.

@@ -17,10 +17,15 @@ Household finance management via Telegram bot, powered by Firebase Functions.
 cd functions
 npm run build          # Compile TypeScript
 npm run lint           # ESLint check
+npm test               # Unit tests (Vitest) — ver shared/testing.md
 npm run go             # Menú interactivo: Test (polling/emuladores) o Prod (deploy) — ver shared/workflow.md
 ```
 
 `npm run deploy:test`, `npm run deploy:prod`, `npm run env:*` y `npm run serve` no existen — todo pasa por `npm run go` (`scripts/go.sh`).
+
+## Before Answering
+
+Before you answer, list what you'd need to know that I haven't told you.
 
 ## Rules (auto-loaded from .claude/rules/)
 
@@ -32,6 +37,7 @@ npm run go             # Menú interactivo: Test (polling/emuladores) o Prod (de
 | `core/session-protocol.md` | Start/end behavior, memory updates |
 | `shared/workflow.md` | Dev → test → deploy pipeline |
 | `shared/conventions.md` | Code style, project patterns |
+| `shared/testing.md` | Unit tests (Vitest): what gets tested, dates/timezones, ATDD from acceptance criteria |
 | `shared/wizard-scenes.md` | WizardScene migration & creation standard (gold: tax.scene) |
 | `shared/code-docs.md` | Documentation philosophy, naming conventions |
 | `shared/guard-conditions.md` | Guard clauses, named preconditions pattern |

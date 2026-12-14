@@ -3,6 +3,16 @@
 ## 2026-12-11 – 2026-12-12: `/audit-pr` lee el checklist del proyecto; 4 personas; historial fuera de `rules/`
 
 `/audit-pr` global es un esqueleto que revisa contra `.claude/review-checklist.md` de cada repo; sin checklist avisa y corta en vez de inventar uno. El de kakebot cubre solo lo que los hooks no ven, porque los hooks corren sobre las ediciones de Claude y no sobre lo que Juan escribe a mano. El ruteo a TICKET.md vive solo en `~/.claude/shared/ticket-md.md`. Personas: Implementer, Investigator (absorbe Technician), Planner (absorbe Strategist), Inventor, con fuente única en `~/.claude/commands/`. `memory-*.md` pasan a `.claude/memory/` y el rationale de escenas a `.claude/docs/`; en `rules/` queda `decisions-index.md`, que se mantiene a mano junto con cada decisión (riesgo de drift aceptado, mitigado en `/commit`, `/compact-current` y `/mem-consolidate`). geoto-application (`~/Documents/GeoAutomation/`) es el proyecto React y el de medición a la vez: ya tenía `/audit-pr` propio (no se migra) y recibe Surveyor con citas `file#symbol`.
+## 2026-12-07 – 2026-12-11: Tests unitarios con Vitest — solo helpers puros, gate en GitHub Actions, ATDD
+
+- **`"1.500"` = 1,50** (decisión de Juan): un punto sin coma siempre es decimal, como ya decía `conventions.md`. Un test lo fija; sin cambio de código.
+- **Los tests no se excluyen en `tsconfig.json`** sino en un `tsconfig.build.json` aparte (build, `build:watch`, `tsc --watch` de `go.sh`). Excluirlos del `tsconfig.json` los dejaría sin typecheck (Vitest no tipa) y rompería ESLint ("file not included in project").
+- **Ese typecheck tiene que correr en CI** (`npm run typecheck`, `/technician-check` T2): solo el editor lo hacía, y Lint, Vitest y el build no ven los tipos de los tests. **`vitest.config.mts` limita a `src/`** (T1; `.mts` porque `functions/` es CommonJS): un `tsc` pelado deja `*.test.js` viejos en `lib/` y el default de Vitest 5 los correría.
+- **Gate solo en GitHub Actions** (`ci.yml` + `deploy-functions.yml`); el predeploy de `firebase.json` no corre tests.
+- **Alcance:** capa 1 (lógica pura). Services contra el emulador y scenes/handlers quedan sin tests. Por eso la regla nueva es sacar toda decisión de negocio a `helpers/` para poder testearla.
+- **Reglas en `shared/testing.md`**, archivo propio y no una sección de `conventions.md`, porque incluye un proceso (ATDD: criterio de aceptación → test rojo → código), no solo estilo. Los cambios a los skills globales (`/feature`, `/technician-check`, etc.) y un hook de `vitest related` van en un ticket de automatización aparte: esos skills los usan todos los repos.
+- **Node 22 fijado en `.nvmrc`** (igual que `engines` y CI): nvm instala los paquetes globales por versión, y con el default en 24 no existía el CLI de Firebase.
+- **Bug latente documentado, no arreglado:** `stripLinePrefix` borra un monto al inicio de una línea bulk (`"100 Pan"` falla). Un test de `bulk-parse.test.ts` fija el comportamiento actual.
 
 ## 2026-10-19: El detalle del reporte mensual deja de listar cada venta de USD
 

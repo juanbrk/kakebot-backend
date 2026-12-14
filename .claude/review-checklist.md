@@ -13,6 +13,8 @@ escrita o deja un flujo trabado · **m** = mejora menor.
 |---|---|---|
 | Build | `cd functions && npm run build` | B |
 | Lint | `cd functions && npm run lint` | B si hay errores; los warnings solo si suben del baseline (120 al 2026-12-12) |
+| Tipos de los tests | `cd functions && npm run typecheck` | B — Lint, Vitest y el build no ven los tipos de `*.test.ts` |
+| Tests | `cd functions && npm test` | B — CI bloquea el deploy si uno falla |
 
 ## Review
 

@@ -5,8 +5,10 @@
   "description": "Cloud Functions para plataforma de finanzas",
   "scripts": {
     "lint": "eslint --ext .js,.ts .",
-    "build": "tsc",
-    "build:watch": "tsc --watch",
+    "build": "tsc -p tsconfig.build.json",
+    "build:watch": "tsc -p tsconfig.build.json --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "go": "bash ../scripts/go.sh",
     "shell": "npm run build && firebase functions:shell",
     "start": "npm run shell",
@@ -36,6 +38,7 @@
     "eslint-config-google": "^0.14.0",
     "eslint-plugin-import": "^2.31.0",
     "firebase-functions-test": "^3.3.0",
-    "typescript": "^5.6.2"
+    "typescript": "^5.6.2",
+    "vitest": "^5.1.2"
   }
 }
