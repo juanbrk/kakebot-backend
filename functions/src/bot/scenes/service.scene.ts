@@ -1,9 +1,10 @@
 import { Scenes, Markup } from "telegraf";
 import { KakebotContext, ServiceWizardState } from "../../types/telegraf-context.types";
-import { ServicePaymentMethod } from "../../types/service.types";
+import { ServicePaymentMethod } from "../../shared/types/service.types";
 import { getMessageText, normalizeUserText, MAX_ENTITY_NAME_LENGTH } from "../../helpers/wizard";
-import { parseArgentineAmount } from "../../helpers/parse-amount";
-import { buildDueDate, escapeHtml, formatARS, getDaysInMonth, getMonthLabel } from "../../helpers/format";
+import { parseArgentineAmount } from "../../shared/helpers/parse-amount";
+import { buildDueDate, escapeHtml, getDaysInMonth, getMonthLabel } from "../../helpers/format";
+import { formatARS } from "../../shared/helpers/currency";
 import { editOrReply, replyOrEdit } from "../../helpers/telegram";
 import { log } from "../../helpers/logger";
 import {

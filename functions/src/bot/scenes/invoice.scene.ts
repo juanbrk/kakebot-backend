@@ -18,9 +18,9 @@ import { uploadInvoice, uploadReceipt } from "../../services/storage.service";
 import { downloadFile } from "../handlers/photo";
 import { buildDueDate, escapeHtml, getDaysInMonth, getMonthLabel } from "../../helpers/format";
 import { getUpcomingMonths } from "../../helpers/period";
-import { parseArgentineAmount } from "../../helpers/parse-amount";
+import { parseArgentineAmount } from "../../shared/helpers/parse-amount";
 import { getMessageText } from "../../helpers/wizard";
-import { Service, ServiceInstallment } from "../../types/service.types";
+import { Service, ServiceInstallment } from "../../shared/types/service.types";
 
 export const INVOICE_SCENE_ID = "invoice-wizard";
 

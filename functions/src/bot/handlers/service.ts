@@ -1,6 +1,6 @@
 import { Telegraf, Context, Markup } from "telegraf";
 import { KakebotContext, ServiceWizardState } from "../../types/telegraf-context.types";
-import { ServiceInstallment, ServicePaymentMethod } from "../../types/service.types";
+import { ServiceInstallment, ServicePaymentMethod } from "../../shared/types/service.types";
 import {
   ShowInstallmentDetailParams,
   RenderInstallmentsListParams,
@@ -33,7 +33,8 @@ import {
   PAYMENT_METHOD_LABELS,
   INSTALLMENTS_PER_PAGE,
 } from "../keyboards/service";
-import { buildNameListText, escapeHtml, formatARS, MONTH_NAMES } from "../../helpers/format";
+import { buildNameListText, escapeHtml, MONTH_NAMES } from "../../helpers/format";
+import { formatARS } from "../../shared/helpers/currency";
 import { editOrReply, replyOrEdit } from "../../helpers/telegram";
 import { downloadFromUrl } from "../../services/storage.service";
 import { buildBreadcrumb } from "../../helpers/breadcrumb";

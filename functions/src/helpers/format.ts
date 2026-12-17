@@ -1,5 +1,7 @@
 import * as admin from "firebase-admin";
-import { IncomeCurrency } from "../types/income.types";
+import { IncomeCurrency } from "../shared/types/income.types";
+import { FirestoreTimestamp } from "../shared/types/timestamp.types";
+import { formatARS, formatUSD } from "../shared/helpers/currency";
 
 export const MONTH_NAMES = [
   "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
@@ -16,13 +18,6 @@ export const MONTH_NAMES = [
 export function getDaysInMonth(yearMonth: string): number {
   const [year, month] = yearMonth.split("-");
   return new Date(parseInt(year, 10), parseInt(month, 10), 0).getDate();
-}
-
-export function formatARS(amount: number): string {
-  return "$ " + amount.toLocaleString("es-AR", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
 }
 
 /**
@@ -76,10 +71,10 @@ export function getMonthLabel(dueMonth: string, monthNameOnly = false): string {
 /**
  * Formats a Firestore Timestamp as a "DD/MM" day-month string.
  *
- * @param {admin.firestore.Timestamp} dueDate - Due date timestamp
+ * @param {FirestoreTimestamp} dueDate - Due date timestamp
  * @return {string} Formatted string, e.g. "20/04"
  */
-export function formatDueDateDayMonth(dueDate: admin.firestore.Timestamp): string {
+export function formatDueDateDayMonth(dueDate: FirestoreTimestamp): string {
   const date = dueDate.toDate();
   const day = String(date.getDate()).padStart(2, "0");
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -106,19 +101,6 @@ export function buildNameListText(names: string[]): string {
   }
 
   return lines.join("\n");
-}
-
-/**
- * Formats a number as USD currency string using Argentine locale conventions.
- *
- * @param {number} amount - Dollar amount to format
- * @return {string} Formatted string, e.g. "U$S 49,47"
- */
-export function formatUSD(amount: number): string {
-  return "U$S " + amount.toLocaleString("es-AR", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
 }
 
 /**

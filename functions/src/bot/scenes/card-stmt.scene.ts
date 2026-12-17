@@ -2,8 +2,9 @@ import { Scenes, Markup } from "telegraf";
 import { KakebotContext, CardStmtWizardState } from "../../types/telegraf-context.types";
 import { StatementCurrency } from "../../types/index";
 import { getMessageText } from "../../helpers/wizard";
-import { parseArgentineAmount } from "../../helpers/parse-amount";
-import { buildDueDate, escapeHtml, getDaysInMonth, MONTH_NAMES, formatARS, formatUSD } from "../../helpers/format";
+import { parseArgentineAmount } from "../../shared/helpers/parse-amount";
+import { buildDueDate, escapeHtml, getDaysInMonth, MONTH_NAMES } from "../../helpers/format";
+import { formatARS, formatUSD } from "../../shared/helpers/currency";
 import { log } from "../../helpers/logger";
 import { editOrReply, replyOrEdit } from "../../helpers/telegram";
 import {

@@ -1,6 +1,6 @@
 import { BulkExpenseEntry } from "../types/expense.types";
 import { parseExpenseMessage } from "./parse-amount";
-import { formatARS } from "./format";
+import { formatARS } from "../shared/helpers/currency";
 
 export const MAX_BULK_LINES = 50;
 

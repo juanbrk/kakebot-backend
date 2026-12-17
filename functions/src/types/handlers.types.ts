@@ -1,7 +1,7 @@
 import { Context } from "telegraf";
-import { ServiceInstallment } from "./service.types";
-import { CardStatement } from "./index";
-import { TaxInstallment } from "./tax.types";
+import { ServiceInstallment } from "../shared/types/service.types";
+import { CardStatement } from "../shared/types/card.types";
+import { TaxInstallment } from "../shared/types/tax.types";
 import { InvoiceWizardState, KakebotContext } from "./telegraf-context.types";
 
 /**

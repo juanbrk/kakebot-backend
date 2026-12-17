@@ -1,12 +1,11 @@
 import * as admin from "firebase-admin";
 import { getDb } from "./db";
 import {
-  Tax,
-  TaxInstallment,
   SaveTaxInstallmentParams,
   CreateTaxParams,
   UpdateTaxPaymentMethodParams,
 } from "../types/tax.types";
+import { Tax, TaxInstallment } from "../shared/types/tax.types";
 
 /**
  * Creates a new tax document and returns its Firestore ID.

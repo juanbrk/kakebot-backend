@@ -1,14 +1,5 @@
-import * as admin from "firebase-admin";
-import { ServicePaymentMethod } from "./service.types";
-
-export interface Tax {
-  id?: string;
-  telegramUserId: string;
-  name: string;
-  normalizedName: string;
-  paymentMethod?: ServicePaymentMethod;
-  createdAt: admin.firestore.Timestamp;
-}
+import { ServicePaymentMethod } from "../shared/types/service.types";
+import { TaxInstallment } from "../shared/types/tax.types";
 
 /**
  * Parameters for createTax.
@@ -26,21 +17,6 @@ export interface CreateTaxParams {
 export interface UpdateTaxPaymentMethodParams {
   taxId: string;
   paymentMethod?: ServicePaymentMethod;
-}
-
-export interface TaxInstallment {
-  id?: string;
-  telegramUserId: string;
-  taxId: string;
-  taxName: string;
-  amount: number;
-  dueDate: admin.firestore.Timestamp;
-  /** Month in "YYYY-MM" format. */
-  dueMonth: string;
-  isPaid: boolean;
-  paidAt?: admin.firestore.Timestamp;
-  receiptUrl?: string;
-  createdAt: admin.firestore.Timestamp;
 }
 
 /**

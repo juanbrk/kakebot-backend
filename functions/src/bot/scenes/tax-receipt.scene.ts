@@ -1,6 +1,6 @@
 import { Scenes } from "telegraf";
 import { KakebotContext, TaxReceiptWizardState } from "../../types/telegraf-context.types";
-import { Tax, TaxInstallment } from "../../types/tax.types";
+import { Tax, TaxInstallment } from "../../shared/types/tax.types";
 import { escapeHtml, getMonthLabel } from "../../helpers/format";
 import { log } from "../../helpers/logger";
 import { replyOrEdit } from "../../helpers/telegram";

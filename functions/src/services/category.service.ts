@@ -1,11 +1,12 @@
 import * as admin from "firebase-admin";
 import { Context } from "telegraf";
-import { Category, PendingDescEntry, SessionExpenseEntry } from "../types/index";
+import { PendingDescEntry, SessionExpenseEntry } from "../types/index";
+import { Category } from "../shared/types/category.types";
 import { CategorizeWizardState } from "../types/telegraf-context.types";
-import { Expense } from "../types/expense.types";
+import { Expense } from "../shared/types/expense.types";
 import { AssignCategoryParams } from "../types/category.types";
 import { getDb } from "./db";
-import { formatARS } from "../helpers/format";
+import { formatARS } from "../shared/helpers/currency";
 import {
   buildCategoryKeyboard, buildExpensePromptText,
 } from "../bot/keyboards/category";

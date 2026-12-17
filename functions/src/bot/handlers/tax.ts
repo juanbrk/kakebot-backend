@@ -1,16 +1,16 @@
 import { Telegraf, Context } from "telegraf";
 import { KakebotContext, TaxWizardState } from "../../types/telegraf-context.types";
-import { ServicePaymentMethod } from "../../types/service.types";
-import { TaxInstallment } from "../../types/tax.types";
+import { ServicePaymentMethod } from "../../shared/types/service.types";
+import { TaxInstallment } from "../../shared/types/tax.types";
 import { RenderTaxHistoryParams, FetchAndRenderTaxHistoryParams } from "../../types/handlers.types";
 import {
   buildNameListText,
   escapeHtml,
-  formatARS,
   formatDueDateDayMonth,
   getDaysInMonth,
   MONTH_NAMES,
 } from "../../helpers/format";
+import { formatARS } from "../../shared/helpers/currency";
 import { TAX_SCENE_ID } from "../scenes/tax.scene";
 import { getAvailableYears, getItemsForYearDesc, hasMultipleYears } from "../../helpers/period";
 import { buildYearSelectorKeyboard } from "../keyboards/period";

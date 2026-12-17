@@ -1,7 +1,7 @@
 import { Scenes } from "telegraf";
 import { KakebotContext, IncomeWizardState } from "../../types/telegraf-context.types";
 import { getMessageText, normalizeUserText, MAX_INCOME_REASON_LENGTH } from "../../helpers/wizard";
-import { parseArgentineAmount } from "../../helpers/parse-amount";
+import { parseArgentineAmount } from "../../shared/helpers/parse-amount";
 import { escapeHtml, formatIncomeAmount, buildBackdatedTimestamp } from "../../helpers/format";
 import { log } from "../../helpers/logger";
 import {
@@ -10,7 +10,7 @@ import {
   buildIncomeCurrencyKeyboard,
 } from "../keyboards/income";
 import { saveIncome } from "../../services/income.service";
-import { IncomeCurrency } from "../../types/income.types";
+import { IncomeCurrency } from "../../shared/types/income.types";
 import { editOrReply, replyOrEdit } from "../../helpers/telegram";
 
 export const INCOME_SCENE_ID = "income-wizard";

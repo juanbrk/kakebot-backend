@@ -1,6 +1,7 @@
 import * as admin from "firebase-admin";
 import { getDb } from "./db";
-import { escapeHtml, formatARS, formatIncomeAmount, formatUSD, MONTH_NAMES } from "../helpers/format";
+import { escapeHtml, formatIncomeAmount, MONTH_NAMES } from "../helpers/format";
+import { formatARS, formatUSD } from "../shared/helpers/currency";
 import { getServicesByUser, getInstallmentsForMonth } from "./service.service";
 import { getMonthlyIncomes } from "./income.service";
 import { getTaxInstallmentsForMonth, getTaxById } from "./tax.service";
@@ -9,8 +10,8 @@ import { getMonthlyUsdSales } from "./usd-sale.service";
 import { fetchExpenseCategories } from "./category.service";
 import { formatServicePaymentMethod } from "../helpers/payment-method";
 import { MonthlyReport } from "../types/report.types";
-import { Income, IncomeCurrency } from "../types/income.types";
-import { UsdSale } from "../types/usd-sale.types";
+import { Income, IncomeCurrency } from "../shared/types/income.types";
+import { UsdSale } from "../shared/types/usd-sale.types";
 
 /**
  * Floor of USD sold in the month before any reading *inferred* through the weighted average

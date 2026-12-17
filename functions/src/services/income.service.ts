@@ -1,5 +1,6 @@
 import * as admin from "firebase-admin";
-import { Income, IncomeCurrency, SaveIncomeParams } from "../types/income.types";
+import { SaveIncomeParams } from "../types/income.types";
+import { Income, IncomeCurrency } from "../shared/types/income.types";
 import { getDb } from "./db";
 
 /**

@@ -1,4 +1,4 @@
-import { ServiceInstallment } from "../types/service.types";
+import { ServiceInstallment } from "../shared/types/service.types";
 import { StatusReportEntry } from "../types/report.types";
 import { getServicesByUser, getInstallmentsForMonth } from "./service.service";
 import { getCurrentMonth } from "../helpers/format";

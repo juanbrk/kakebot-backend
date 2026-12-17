@@ -1,5 +1,5 @@
 import { Markup } from "telegraf";
-import { Service } from "../../types/service.types";
+import { Service } from "../../shared/types/service.types";
 import { PendingFileType } from "../../types/index";
 import { MONTH_NAMES } from "../../helpers/format";
 

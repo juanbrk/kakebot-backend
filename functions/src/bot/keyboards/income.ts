@@ -1,6 +1,6 @@
 import { Markup } from "telegraf";
 import { formatIncomeAmount } from "../../helpers/format";
-import { IncomeCurrency } from "../../types/income.types";
+import { IncomeCurrency } from "../../shared/types/income.types";
 
 /**
  * Builds the confirmation keyboard for a new income.

@@ -1,8 +1,8 @@
 import { Scenes } from "telegraf";
 import { KakebotContext, UsdSaleWizardState } from "../../types/telegraf-context.types";
 import { getMessageText } from "../../helpers/wizard";
-import { parseArgentineAmount } from "../../helpers/parse-amount";
-import { formatARS, formatUSD } from "../../helpers/format";
+import { parseArgentineAmount } from "../../shared/helpers/parse-amount";
+import { formatARS, formatUSD } from "../../shared/helpers/currency";
 import { log } from "../../helpers/logger";
 import { buildUsdSaleConfirmKeyboard, buildUsdSaleConfirmText } from "../keyboards/usd-sale";
 import { saveUsdSale } from "../../services/usd-sale.service";

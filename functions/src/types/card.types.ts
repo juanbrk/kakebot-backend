@@ -1,4 +1,5 @@
-import { CardStatement, CreditCardProcessor } from "./index";
+import { CardStatement, CreditCardProcessor, UsdPaymentCurrency } from "../shared/types/card.types";
+import { FirestoreTimestamp } from "../shared/types/timestamp.types";
 
 export interface CreateCardParams {
   telegramUserId: string;
@@ -58,14 +59,14 @@ export interface BuildStmtPayARSKeyboardParams {
 export interface MarkStatementAsPaidParams {
   statementId: string;
   exchangeRate?: number;
-  usdPaymentCurrency?: "usd" | "ars";
+  usdPaymentCurrency?: UsdPaymentCurrency;
 }
 
 export interface UpdateStatementUSDAndRateParams {
   statementId: string;
   amountUSD: number;
   exchangeRate?: number;
-  usdPaymentCurrency?: "usd" | "ars";
+  usdPaymentCurrency?: UsdPaymentCurrency;
 }
 
 export interface BuildStmtUsdCurrencyKeyboardParams {
@@ -114,5 +115,5 @@ export interface CardStatementForDue {
   cardLabel: string;
   amountARS: number;
   amountUSD: number;
-  dueDate: FirebaseFirestore.Timestamp;
+  dueDate: FirestoreTimestamp;
 }

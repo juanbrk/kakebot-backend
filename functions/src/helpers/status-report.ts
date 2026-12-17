@@ -2,7 +2,8 @@ import {
   BuildStatusReportTextParams,
   StatusReportEntry,
 } from "../types/report.types";
-import { escapeHtml, formatARS, formatDueDateDayMonth } from "./format";
+import { escapeHtml, formatDueDateDayMonth } from "./format";
+import { formatARS } from "../shared/helpers/currency";
 
 const UPCOMING_DAYS = 7;
 
