@@ -15,3 +15,5 @@ node_modules/
 .env
 .env.test
 .env.prod
+# Shared package build output (npm run build:shared)
+dist-shared/

@@ -33,3 +33,6 @@ jobs:
 
       - name: Build
         run: npm run build --prefix functions
+
+      - name: Build shared package
+        run: npm run build:shared --prefix functions

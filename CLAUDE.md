@@ -18,6 +18,7 @@ cd functions
 npm run build          # Compile TypeScript
 npm run lint           # ESLint check
 npm test               # Unit tests (Vitest) — ver shared/testing.md
+npm run build:shared   # Arma el paquete @juanbrk/kakebot-shared en dist-shared/ — ver shared/shared-package.md
 npm run go             # Menú interactivo: Test (polling/emuladores) o Prod (deploy) — ver shared/workflow.md
 ```
 
