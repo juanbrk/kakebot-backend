@@ -38,6 +38,9 @@ escrita o deja un flujo trabado · **m** = mejora menor.
   teclado en `bot/keyboards/`, tipo nuevo en `types/[entidad].types.ts` (nunca en `types/index.ts`);
   shape de un documento de Firestore en `shared/types/` (`shared-package.md`).
 - Helper nuevo: confirmar que no duplica uno de la tabla de helpers de `conventions.md`.
+- Cambio en un archivo de `src/shared/` que no sea test, sin subir `version` en
+  `functions/package.shared.json`: `publish-shared.yml` queda verde pero no publica y la web nunca
+  recibe el cambio → **M** (`shared-package.md` §Publicación).
 - Sin `await import()` dentro de funciones.
 
 ### Escenas — lo que `check-wizard-scene.js` no ve (`wizard-scenes.md` §16)

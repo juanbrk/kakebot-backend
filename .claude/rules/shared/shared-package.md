@@ -74,7 +74,8 @@ no `admin.firestore.Timestamp`. Los `*Params` que escriben una fecha nueva sigue
   El bot no lo importa.
 - `tsconfig.shared.json` no extiende `tsconfig.json` a propósito: así no hereda los `@types` de
   Node ni el alias `@/`.
-- CI (`ci.yml`) corre `build:shared` en cada push de rama.
+- CI (`ci.yml`) corre `build:shared` en cada push de rama; `publish-shared.yml` lo publica desde
+  `main` (§Publicación).
 
 ## Agregar o cambiar un tipo compartido
 
@@ -82,3 +83,47 @@ no `admin.firestore.Timestamp`. Los `*Params` que escriben una fecha nueva sigue
    `shared/index.ts`.
 2. Un campo que los documentos viejos no tienen va opcional, o con JSDoc que diga cómo leer el
    faltante (ej. `Income.currency` → `"ars"`): la web no comparte la normalización del bot.
+3. Subir `version` en `functions/package.shared.json` en el mismo PR (ver §Publicación).
+
+## Publicación
+
+`.github/workflows/publish-shared.yml` corre en push a `main` que toque `src/shared/`,
+`package.shared.json`, `tsconfig.shared.json`, `scripts/build-shared.js` o el propio workflow, y a
+mano (`workflow_dispatch`, solo desde `main`). Hace test → `build:shared` → `npm view` de la versión
+→ `npm publish` desde `dist-shared/`, autenticado con el `GITHUB_TOKEN` del job (`packages: write`).
+
+- **Publica solo si la versión no existe en el registro.** El chequeo compara la salida de
+  `npm view`, no el exit code: con npm 11 "falta la versión", "falta el paquete" (primer publish) y
+  un error de auth salen todos con exit 1. Si la versión ya está, el job queda verde con un warning
+  `¿faltó subir version?`.
+- **Bump manual, sin changesets.** Todo cambio en un archivo de `src/shared/` que no sea test sube
+  `version` en `package.shared.json` en el mismo PR. Mientras sea `0.x`: patch para un fix o un
+  campo opcional nuevo, minor para algo que la web tiene que adaptar (campo renombrado, borrado o que
+  pasa a obligatorio). Un cambio solo de tests no sube versión.
+- Una versión publicada no se puede pisar: arreglar un publish roto es otro bump.
+- El `repository` de `package.shared.json` tiene que apuntar a este repo; si no, el `GITHUB_TOKEN`
+  no puede publicar (403).
+
+## Functions callable — `shared/callable/`
+
+Todavía no existe ninguna (solo el webhook `bot`). La primera suma sus tipos en
+`shared/callable/[nombre].types.ts`: `[Nombre]Request` y `[Nombre]Response`, exportados desde
+`shared/index.ts`. La function los importa como fuente y la web desde el paquete, así que los dos
+lados del contrato salen del mismo archivo.
+
+## Impacto en la web (`kakebot-frontend`)
+
+- **Versión exacta, sin `^`**: `"@juanbrk/kakebot-shared": "0.1.0"`. En `0.x` un minor puede romper,
+  y la web sube de versión a propósito cuando adapta su código.
+- **GitHub Packages pide token incluso para leer un paquete público.** La web lleva un `.npmrc`
+  commiteado que lee el token de una variable de entorno, nunca el token mismo:
+  ```
+  @juanbrk:registry=https://npm.pkg.github.com
+  //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+  ```
+- Local y en el build del hosting: PAT **classic** con `read:packages` en `NODE_AUTH_TOKEN`.
+- CI de `kakebot-frontend`: alcanza su propio `GITHUB_TOKEN` (`packages: read`) si el paquete le da
+  acceso — en GitHub, paquete → Package settings → **Manage Actions access** → agregar
+  `kakebot-frontend`.
+- `toLocaleString("es-AR")` puede agrupar distinto los montos de 4 dígitos en cada navegador: la web
+  no hace asserts sobre ese formato.

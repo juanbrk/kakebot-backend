@@ -1,0 +1,74 @@
+name: Publish Shared Package
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - functions/src/shared/**
+      - functions/package.shared.json
+      - functions/tsconfig.shared.json
+      - scripts/build-shared.js
+      - .github/workflows/publish-shared.yml
+  workflow_dispatch:
+
+concurrency:
+  group: publish-shared
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish @juanbrk/kakebot-shared
+    # workflow_dispatch can be launched from any branch; only main publishes.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: functions/package-lock.json
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@juanbrk"
+
+      - name: Install functions dependencies
+        run: npm ci --prefix functions
+
+      - name: Test
+        run: npm test --prefix functions
+
+      - name: Build shared package
+        run: npm run build:shared --prefix functions
+
+      - name: Check whether this version is already published
+        id: registry
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: functions/dist-shared
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          # The exit code can't tell "version missing" from "package missing" (first publish) or an auth
+          # error: all exit non-zero. Only an output equal to VERSION means it exists. Anything else goes
+          # to npm publish, which fails loud if the version was there after all.
+          PUBLISHED=$(npm view "${NAME}@${VERSION}" version 2>/dev/null || true)
+          if [ "${PUBLISHED}" = "${VERSION}" ]; then
+            echo "::warning title=Sin publicar::${NAME}@${VERSION} ya existe en el registro. Si cambió src/shared/, ¿faltó subir version en functions/package.shared.json?"
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "${NAME}@${VERSION} no está en el registro: se publica."
+            echo "should_publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish
+        if: steps.registry.outputs.should_publish == 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: functions/dist-shared
+        run: npm publish
