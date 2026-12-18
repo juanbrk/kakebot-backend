@@ -8,12 +8,12 @@ bloquea el deploy a producción.
 
 | Capa | Qué | Estado |
 |---|---|---|
-| 1 — lógica pura | `helpers/` y cualquier función sin Firestore, Telegraf ni red | **Con tests** |
+| 1 — lógica pura | `helpers/`, `shared/helpers/` y cualquier función sin Firestore, Telegraf ni red | **Con tests** |
 | 2 — services | `services/` contra el emulador de Firestore | Sin tests (fuera de alcance por ahora) |
 | 3 — UI del bot | scenes, handlers, keyboards | Sin tests: se validan en QA con botitio_testitoBot |
 
 **Regla para código nuevo:** toda decisión de negocio (umbrales, agrupamientos, cálculos, parseo)
-va en una función pura de `helpers/` con su test. Scenes, handlers y services quedan finos: leen,
+va en una función pura de `helpers/` con su test (en `shared/helpers/` si la web también la necesita, `shared-package.md`). Scenes, handlers y services quedan finos: leen,
 llaman al helper y muestran. Si la lógica queda enterrada en un service o una escena, no se puede
 testear.
 

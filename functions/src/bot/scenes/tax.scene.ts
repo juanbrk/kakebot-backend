@@ -1,10 +1,11 @@
 import { Scenes } from "telegraf";
 import { KakebotContext, TaxWizardState } from "../../types/telegraf-context.types";
 import { getMessageText, normalizeUserText, MAX_ENTITY_NAME_LENGTH } from "../../helpers/wizard";
-import { ServicePaymentMethod } from "../../types/service.types";
-import { TaxInstallment } from "../../types/tax.types";
-import { parseArgentineAmount } from "../../helpers/parse-amount";
-import { buildDueDate, escapeHtml, formatARS, getDaysInMonth, MONTH_NAMES } from "../../helpers/format";
+import { ServicePaymentMethod } from "../../shared/types/service.types";
+import { TaxInstallment } from "../../shared/types/tax.types";
+import { parseArgentineAmount } from "../../shared/helpers/parse-amount";
+import { buildDueDate, escapeHtml, getDaysInMonth, MONTH_NAMES } from "../../helpers/format";
+import { formatARS } from "../../shared/helpers/currency";
 import { log } from "../../helpers/logger";
 import { editOrReply, replyOrEdit } from "../../helpers/telegram";
 import { buildPaymentMethodKeyboard } from "../../helpers/payment-method";

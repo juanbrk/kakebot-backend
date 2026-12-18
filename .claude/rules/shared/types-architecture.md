@@ -7,20 +7,32 @@ nuevas a `types/index.ts`.
 
 ## Estructura
 
+Dos carpetas, según quién usa el tipo:
+
 ```
-functions/src/types/
-├── expense.types.ts     # Expense, BulkExpenseEntry, SaveExpenseParams
-├── income.types.ts      # Income, SaveIncomeParams
-├── report.types.ts      # MonthlyReport, ShowMonthSelectorParams
-├── pagination.types.ts  # BuildTwoColumnRowsParams, BuildPaginatedKeyboardRowsParams
-├── period.types.ts      # BuildYearSelectorKeyboardParams
-└── index.ts             # Tipos legacy — congelado, migración gradual
+functions/src/shared/types/   # Shapes de documentos de Firestore + uniones que se guardan
+                              # (compartidas con la web — ver shared-package.md)
+  expense.types.ts            # Expense
+  service.types.ts            # Service, ServiceInstallment, ServicePaymentMethod
+  timestamp.types.ts          # FirestoreTimestamp
+  ...
+
+functions/src/types/          # Solo del bot: Params, WizardState, Telegraf, reportes
+  expense.types.ts            # BulkExpenseEntry, SaveExpenseParams
+  service.types.ts            # SaveInstallmentParams, Build*KeyboardParams
+  telegraf-context.types.ts   # KakebotContext, *WizardState
+  index.ts                    # Tipos legacy — congelado
 ```
+
+El mismo nombre de archivo puede existir en las dos carpetas: `shared/types/service.types.ts`
+tiene el documento, `types/service.types.ts` los Params que lo crean o lo muestran.
 
 ## Reglas
 
 ### Archivos nuevos
-- Cada nueva interfaz o type alias va en `types/[entidad].types.ts`
+- Shape de un documento de Firestore, o unión que se guarda → `shared/types/[entidad].types.ts`
+  (`shared-package.md`)
+- Todo lo demás (Params, estado de escena, tipos de Telegraf) → `types/[entidad].types.ts`
 - Naming: `expense.types.ts`, `income.types.ts`, `card.types.ts`, etc.
 - Si no existe el archivo de la entidad, crearlo
 
@@ -49,8 +61,9 @@ Al tocar un servicio o handler que importa de `types/index.ts`:
 
 | Interfaz / Type | Archivo destino | Migrar cuando se toque |
 |-----------------|-----------------|------------------------|
-| `SubcategoryMapping`, `Category`, `CategoryType`, `PendingDescEntry`, `SessionExpenseEntry` | `category.types.ts` | `category.service.ts` o `categorize.ts` |
-| `Service`, `ServiceInstallment`, `ServicePaymentMethod` | `service.types.ts` | `service.service.ts` o `service.ts` handler |
-| `CreditCard`, `CardStatement`, `CreditCardProcessor`, `StatementCurrency` | `card.types.ts` | `card.service.ts` o `card.ts` handler |
-| `PendingFileType` | `session.types.ts` | `session.service.ts` |
-| `Session`, `SessionState` y sub-types | `session.types.ts` | `session.service.ts` |
+| `PendingDescEntry`, `SessionExpenseEntry` | `category.types.ts` | `category.service.ts` o `categorize.scene.ts` |
+| `StatementCurrency` | `card.types.ts` | `card-stmt.scene.ts` |
+| `PendingFileType` | `telegraf-context.types.ts` | `keyboards/invoice.ts` |
+
+Las shapes de documentos (`Category`, `Service*`, `Tax*`, `CreditCard`, `CardStatement`, …) ya
+salieron de `index.ts` a `shared/types/`.

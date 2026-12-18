@@ -1,0 +1,20 @@
+{
+  "name": "@juanbrk/kakebot-shared",
+  "version": "0.1.0",
+  "description": "Tipos de documentos de Firestore y helpers de plata compartidos entre el bot de KakeBot y la web",
+  "license": "UNLICENSED",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "**/*.js",
+    "**/*.d.ts"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juanbrk/kakebot-backend.git",
+    "directory": "functions/src/shared"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

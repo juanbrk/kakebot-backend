@@ -1,6 +1,6 @@
 import * as admin from "firebase-admin";
 import { getDb } from "./db";
-import { CreditCard, CardStatement } from "../types/index";
+import { CreditCard, CardStatement } from "../shared/types/card.types";
 import { buildDueDate } from "../helpers/format";
 import {
   CardStatementForDue,

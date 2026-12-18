@@ -1,5 +1,5 @@
 import { Markup } from "telegraf";
-import { formatARS, formatUSD } from "../../helpers/format";
+import { formatARS, formatUSD } from "../../shared/helpers/currency";
 
 /**
  * Builds the confirmation keyboard for a new USD sale.

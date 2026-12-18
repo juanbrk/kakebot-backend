@@ -1,5 +1,6 @@
 import * as admin from "firebase-admin";
-import { SaveUsdSaleParams, UsdSale } from "../types/usd-sale.types";
+import { SaveUsdSaleParams } from "../types/usd-sale.types";
+import { UsdSale } from "../shared/types/usd-sale.types";
 import { getDb } from "./db";
 
 /**

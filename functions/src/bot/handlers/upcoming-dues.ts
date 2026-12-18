@@ -1,7 +1,8 @@
 import { Telegraf, Markup, Context } from "telegraf";
 import { KakebotContext } from "../../types/telegraf-context.types";
 import { getUpcomingDues } from "../../services/upcoming-dues.service";
-import { escapeHtml, formatARS, formatUSD } from "../../helpers/format";
+import { escapeHtml } from "../../helpers/format";
+import { formatARS, formatUSD } from "../../shared/helpers/currency";
 import { buildBreadcrumb } from "../../helpers/breadcrumb";
 import { UpcomingDueItem, UpcomingDuesBucket } from "../../types/upcoming-dues.types";
 import { replyOrEdit } from "../../helpers/telegram";

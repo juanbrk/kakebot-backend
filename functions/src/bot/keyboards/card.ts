@@ -1,5 +1,5 @@
 import { Markup } from "telegraf";
-import { CreditCard, CardStatement } from "../../types/index";
+import { CreditCard, CardStatement } from "../../shared/types/card.types";
 import {
   CardConfirmTextParams,
   StmtConfirmTextParams,
@@ -11,7 +11,8 @@ import {
   BuildStmtPayARSKeyboardParams,
   BuildStmtUsdCurrencyKeyboardParams,
 } from "../../types/card.types";
-import { escapeHtml, formatARS, formatUSD, getMonthLabel, MONTH_NAMES } from "../../helpers/format";
+import { escapeHtml, getMonthLabel, MONTH_NAMES } from "../../helpers/format";
+import { formatARS, formatUSD } from "../../shared/helpers/currency";
 import { getYear } from "../../helpers/period";
 import { buildPaginatedKeyboardRows } from "./pagination";
 

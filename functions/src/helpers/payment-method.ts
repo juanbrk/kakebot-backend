@@ -1,5 +1,5 @@
 import { Markup } from "telegraf";
-import { ServicePaymentMethod } from "../types/service.types";
+import { ServicePaymentMethod } from "../shared/types/service.types";
 
 /**
  * Parameters for buildPaymentMethodKeyboard.

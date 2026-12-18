@@ -1,6 +1,7 @@
 import { Telegraf } from "telegraf";
 import { KakebotContext, BulkWizardState, ExpenseWizardState } from "../../types/telegraf-context.types";
-import { parseArgentineAmount, parseExpenseMessage } from "../../helpers/parse-amount";
+import { parseExpenseMessage } from "../../helpers/parse-amount";
+import { parseArgentineAmount } from "../../shared/helpers/parse-amount";
 import { normalizeUserText, MAX_EXPENSE_DESCRIPTION_LENGTH } from "../../helpers/wizard";
 import { isBulkMessage, parseBulkLines, MAX_BULK_LINES } from "../../helpers/bulk-parse";
 import { BULK_SCENE_ID } from "../scenes/bulk.scene";

@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "es2017",
+    "lib": ["es2017"],
+    "types": [],
+    "strict": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "declaration": true,
+    "rootDir": "src/shared",
+    "outDir": "dist-shared"
+  },
+  "include": ["src/shared"],
+  "exclude": ["src/shared/**/*.test.ts"]
+}

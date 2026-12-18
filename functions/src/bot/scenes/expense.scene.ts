@@ -1,8 +1,10 @@
 import { Scenes, Markup } from "telegraf";
 import { KakebotContext, ExpenseWizardState } from "../../types/telegraf-context.types";
 import { saveExpense } from "../../services/expense.service";
-import { parseArgentineAmount, parseExpenseMessage } from "../../helpers/parse-amount";
-import { escapeHtml, formatARS, buildBackdatedTimestamp, MONTH_NAMES } from "../../helpers/format";
+import { parseExpenseMessage } from "../../helpers/parse-amount";
+import { parseArgentineAmount } from "../../shared/helpers/parse-amount";
+import { escapeHtml, buildBackdatedTimestamp, MONTH_NAMES } from "../../helpers/format";
+import { formatARS } from "../../shared/helpers/currency";
 import { getMessageText, normalizeUserText, MAX_EXPENSE_DESCRIPTION_LENGTH } from "../../helpers/wizard";
 import { log } from "../../helpers/logger";
 

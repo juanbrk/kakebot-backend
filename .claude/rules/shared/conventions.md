@@ -137,7 +137,7 @@ function createCard({
 ```
 
 ### Named Types for Domain Values
-- **All domain-specific literal unions must be exported as named types from `types/index.ts`.** Never inline a union in a function signature or interface field if it represents a business concept.
+- **All domain-specific literal unions must be exported as named types** — from `shared/types/[entity].types.ts` when the value is stored in Firestore, otherwise from `types/[entity].types.ts` (never new ones in the frozen `types/index.ts`). Never inline a union in a function signature or interface field if it represents a business concept.
   ```typescript
   // ❌ WRONG — inline union, repeated in every signature that uses it
   function handleCurrencySelected(currency: "ars" | "usd" | "both") { ... }
@@ -147,7 +147,7 @@ function createCard({
   export type StatementCurrency = "ars" | "usd" | "both";
   export type PendingFileType = "photo" | "pdf";
   ```
-- Current named types in `types/index.ts`: `CategoryType`, `PendingFileType`, `CreditCardProcessor`, `StatementCurrency`.
+- Stored (in `shared/types/`): `IncomeCurrency`, `ServicePaymentMethod`, `CreditCardProcessor`, `UsdPaymentCurrency`, `CategoryType`. Screen-only (in `types/index.ts`): `PendingFileType`, `StatementCurrency`.
 
 ## ESLint Rules
 - Double quotes
@@ -159,7 +159,7 @@ function createCard({
 - `@typescript-eslint/no-namespace` disabled (for Express type augmentation)
 
 ## Firestore
-- Collections: `expenses`, `subcategory_mappings`, `categories`
+- Collections: `expenses`, `incomes`, `usd_sales`, `services`, `service_installments`, `taxes`, `tax_installments`, `credit_cards`, `card_statements`, `categories`, `subcategory_mappings` — their document shapes live in `shared/types/` (`shared-package.md`)
 - Timestamps: use `admin.firestore.Timestamp.now()`
 - Normalize strings with `.toLowerCase().trim()` for grouping keys
 - NEVER call `admin.firestore()` at module top level — use a lazy getter function
@@ -202,6 +202,7 @@ One folder per role under `functions/src/` — list the folder for current files
 | `services/` | Firestore/GCS operations, one `[domain].service.ts` per domain; `db.ts` = lazy `getDb()` |
 | `helpers/` | Pure functions (format, parsing, period, breadcrumb, `telegram.ts` edit helpers) |
 | `types/` | One `[entity].types.ts` per entity (`types-architecture.md`) |
+| `shared/` | Firestore document shapes shared with the web; imports only itself (`shared-package.md`) |
 
 ## Decimal Input Parsing
 
@@ -220,7 +221,7 @@ One folder per role under `functions/src/` — list the folder for current files
 
 **Truncation**: if more than 2 decimal digits are provided, truncate (do not round). `157.324` → `157.32`, not `157.33`.
 
-Implemented in `helpers/parse-amount.ts` → `parseArgentineAmount()`.
+Implemented in `shared/helpers/parse-amount.ts` → `parseArgentineAmount()` (shared with the web, `shared-package.md`).
 
 ---
 
@@ -231,18 +232,18 @@ Implemented in `helpers/parse-amount.ts` → `parseArgentineAmount()`.
 **Mandatory search before creating a new helper:**
 
 ```bash
-grep -r "function buildBreadcrumb\|function formatARS\|function parseExpenseMessage\|function replyOrEdit" functions/src/helpers/
+grep -r "function buildBreadcrumb\|function formatARS\|function parseExpenseMessage\|function replyOrEdit" functions/src/helpers/ functions/src/shared/helpers/
 ```
 
-Or use Grep tool to search `functions/src/helpers/` for any function with a similar name or purpose.
+Or use Grep tool to search `functions/src/helpers/` and `functions/src/shared/helpers/` for any function with a similar name or purpose.
 
 **Known helpers — use these, do NOT recreate:**
 
 | Function | File | Purpose |
 |---|---|---|
 | `buildBreadcrumb(segments)` | `helpers/breadcrumb.ts` | Italic nav path `<i>A / B / C</i>\n\n` with `parse_mode: "HTML"` |
-| `formatARS(amount)` | `helpers/format.ts` | ARS currency formatting (dot thousands, comma decimal) |
-| `formatUSD(amount)` | `helpers/format.ts` | USD currency formatting → `"U$S 49,47"` |
+| `formatARS(amount)` | `shared/helpers/currency.ts` | ARS currency formatting (dot thousands, comma decimal) |
+| `formatUSD(amount)` | `shared/helpers/currency.ts` | USD currency formatting → `"U$S 49,47"` |
 | `formatIncomeAmount(amount, currency)` | `helpers/format.ts` | Despacha a `formatARS`/`formatUSD` según `IncomeCurrency`. Usarlo para todo monto de ingreso — nunca hardcodear `formatARS` en el flujo de ingresos |
 | `MONTH_NAMES` | `helpers/format.ts` | Spanish month name array (0-indexed) |
 | `buildBackdatedTimestamp(yearMonth)` | `helpers/format.ts` | Last day of month at 17:00 ART as Firestore Timestamp |
@@ -263,7 +264,8 @@ Or use Grep tool to search `functions/src/helpers/` for any function with a simi
 | `MAX_ENTITY_NAME_LENGTH` | `helpers/wizard.ts` | 60-char cap for service/tax/card/category names |
 | `MAX_INCOME_REASON_LENGTH` | `helpers/wizard.ts` | 30-char cap for income reason |
 | `MAX_EXPENSE_DESCRIPTION_LENGTH` | `helpers/wizard.ts` | 100-char cap for expense description |
-| `parseArgentineAmount(input)` | `helpers/parse-amount.ts` | Argentine-format string → number |
+| `parseArgentineAmount(input)` | `shared/helpers/parse-amount.ts` | Argentine-format string → number |
+| `readIncomeCurrency(storedCurrency)` | `shared/helpers/income-currency.ts` | Moneda de un ingreso guardado, `"ars"` si falta el campo (ingresos previos a `currency`, sin backfill). Toda lectura de `Income.currency` pasa por acá |
 | `parseExpenseMessage(input)` | `helpers/parse-amount.ts` | "desc amount" → `{ description, amount }` (normalizes description internally) |
 | `replyOrEdit(ctx, text, extra?)` | `helpers/telegram.ts` | Edit message when triggered from a callback, else reply. Swallows every edit error, but only the double-tap "not modified" is silent — any other reason is logged as `log.warn`. Use for EVERY cosmetic edit (no preceding write): menu navigation, re-rendering screens, consuming a button. |
 | `editOrReply(ctx, text, extra?)` | `helpers/telegram.ts` | Edit message; on any edit failure other than "not modified", fall back to a fresh reply. Use at write-then-edit sites so a failed edit never abandons a flow after data was persisted. |

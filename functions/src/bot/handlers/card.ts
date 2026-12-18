@@ -8,12 +8,11 @@ import { buildBreadcrumb } from "../../helpers/breadcrumb";
 import {
   buildNameListText,
   escapeHtml,
-  formatARS,
-  formatUSD,
   getCurrentMonth,
   getMonthLabel,
   MONTH_NAMES,
 } from "../../helpers/format";
+import { formatARS, formatUSD } from "../../shared/helpers/currency";
 import {
   getCardsByUser,
   getCardById,

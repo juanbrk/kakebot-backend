@@ -1,12 +1,12 @@
 import { Markup } from "telegraf";
 import {
-  Tax,
-  TaxInstallment,
   BuildTaxInstallmentDetailKeyboardParams,
   BuildTaxInstallmentHistoryKeyboardParams,
   BuildTaxActionKeyboardParams,
 } from "../../types/tax.types";
-import { escapeHtml, formatARS, formatDueDateDayMonth, getMonthLabel } from "../../helpers/format";
+import { Tax, TaxInstallment } from "../../shared/types/tax.types";
+import { escapeHtml, formatDueDateDayMonth, getMonthLabel } from "../../helpers/format";
+import { formatARS } from "../../shared/helpers/currency";
 import { buildBreadcrumb } from "../../helpers/breadcrumb";
 import { getYear } from "../../helpers/period";
 import { buildPaginatedKeyboardRows } from "./pagination";

@@ -7,7 +7,7 @@ Household finance management via Telegram bot, powered by Firebase Functions.
 - **Stack**: TypeScript, Firebase Functions, Firestore, Telegraf
 - **Entry point**: `functions/src/index.ts` → exports `bot` Cloud Function
 - **Bot logic**: `functions/src/bot/telegram.ts`
-- **Types**: `functions/src/types/` (un archivo por entidad; ver `shared/types-architecture.md`)
+- **Types**: `functions/src/types/` (un archivo por entidad; ver `shared/types-architecture.md`); shapes de Firestore compartidas con la web en `functions/src/shared/` (ver `shared/shared-package.md`)
 - **Deploy region**: `us-central1` (NOT southamerica-east1)
 - **Firebase project**: `kakebot-972c2`
 
@@ -18,6 +18,7 @@ cd functions
 npm run build          # Compile TypeScript
 npm run lint           # ESLint check
 npm test               # Unit tests (Vitest) — ver shared/testing.md
+npm run build:shared   # Arma el paquete @juanbrk/kakebot-shared en dist-shared/ — ver shared/shared-package.md
 npm run go             # Menú interactivo: Test (polling/emuladores) o Prod (deploy) — ver shared/workflow.md
 ```
 
@@ -45,6 +46,7 @@ Before you answer, list what you'd need to know that I haven't told you.
 | `shared/session-data-reuse.md` | Avoid redundant Firestore reads; cache in session, use Promise.all |
 | `shared/environment-secrets.md` | Syncing `.env` changes to Google Cloud Secrets before deploy |
 | `shared/types-architecture.md` | Types per entity: file structure, migration rules, pending items |
+| `shared/shared-package.md` | `functions/src/shared/`: what's shared with the web, purity, how the bot imports it |
 | `shared/reports-menu.md` | Reports menu structure, breadcrumbs, how to add new reports |
 | `shared/decisions-index.md` | Active decisions, one line each (detail in `.claude/memory/memory-decisions.md`) |
 

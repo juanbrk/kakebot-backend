@@ -1,5 +1,5 @@
-import * as admin from "firebase-admin";
 import { Context } from "telegraf";
+import { FirestoreTimestamp } from "../shared/types/timestamp.types";
 
 export interface MonthlyReport {
   detail: string;
@@ -26,7 +26,7 @@ export interface BuildReportMonthListKeyboardParams {
  */
 export interface StatusInstallment {
   amount: number;
-  dueDate: admin.firestore.Timestamp;
+  dueDate: FirestoreTimestamp;
   isPaid: boolean;
 }
 

@@ -51,6 +51,7 @@ Dos vías, ambas reales:
 - **Automática**: GitHub Actions en cada push/merge a `main`.
   - `deploy-functions.yml`: corre en cada push a `main` — deploya functions + setea el webhook
   - `deploy-indexes.yml`: corre en push a `main` cuando cambia `firestore.indexes.json`
+  - `publish-shared.yml`: corre en push a `main` cuando cambia `functions/src/shared/` (o su config de build) — publica `@juanbrk/kakebot-shared` en GitHub Packages solo si la `version` de `package.shared.json` todavía no existe; si ya existe, queda verde con un warning. Re-run manual con `workflow_dispatch`. Ver `shared-package.md` §Publicación
 - **Manual**: `npm run go` → **Prod (kakebot)** → "Deploy functions" / "Deploy indexes" / "Deploy storage" / "Sync secrets". Bloqueado si la branch actual no es `main`; pide confirmación explícita `[s/N]` antes de operar.
 
 **Storage Rules**: sin GitHub Action — deploy manual después de mergear a main: `npm run go` → Prod → Deploy storage (equivale a `firebase deploy --only storage`).

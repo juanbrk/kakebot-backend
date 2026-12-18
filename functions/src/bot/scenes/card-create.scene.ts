@@ -1,6 +1,6 @@
 import { Scenes } from "telegraf";
 import { KakebotContext, CardCreateWizardState } from "../../types/telegraf-context.types";
-import { CreditCardProcessor } from "../../types/index";
+import { CreditCardProcessor } from "../../shared/types/card.types";
 import { log } from "../../helpers/logger";
 import { escapeHtml } from "../../helpers/format";
 import { editOrReply, replyOrEdit } from "../../helpers/telegram";

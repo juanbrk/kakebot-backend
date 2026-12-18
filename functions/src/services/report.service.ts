@@ -1,6 +1,8 @@
 import * as admin from "firebase-admin";
 import { getDb } from "./db";
-import { escapeHtml, formatARS, formatIncomeAmount, formatUSD, MONTH_NAMES } from "../helpers/format";
+import { escapeHtml, formatIncomeAmount, MONTH_NAMES } from "../helpers/format";
+import { formatARS, formatUSD } from "../shared/helpers/currency";
+import { readIncomeCurrency } from "../shared/helpers/income-currency";
 import { getServicesByUser, getInstallmentsForMonth } from "./service.service";
 import { getMonthlyIncomes } from "./income.service";
 import { getTaxInstallmentsForMonth, getTaxById } from "./tax.service";
@@ -9,8 +11,8 @@ import { getMonthlyUsdSales } from "./usd-sale.service";
 import { fetchExpenseCategories } from "./category.service";
 import { formatServicePaymentMethod } from "../helpers/payment-method";
 import { MonthlyReport } from "../types/report.types";
-import { Income, IncomeCurrency } from "../types/income.types";
-import { UsdSale } from "../types/usd-sale.types";
+import { Income, IncomeCurrency } from "../shared/types/income.types";
+import { UsdSale } from "../shared/types/usd-sale.types";
 
 /**
  * Floor of USD sold in the month before any reading *inferred* through the weighted average
@@ -82,7 +84,8 @@ function groupIncomesByReasonAndCurrency(incomes: Income[]): GroupedIncome[] {
   );
 
   for (const income of chronologicalIncomes) {
-    const groupKey = `${income.reason.toLowerCase().trim()}|${income.currency}`;
+    const currency = readIncomeCurrency(income.currency);
+    const groupKey = `${income.reason.toLowerCase().trim()}|${currency}`;
     const existingGroup = groups.get(groupKey);
 
     if (existingGroup) {
@@ -90,7 +93,7 @@ function groupIncomesByReasonAndCurrency(incomes: Income[]): GroupedIncome[] {
     } else {
       groups.set(groupKey, {
         displayReason: income.reason,
-        currency: income.currency,
+        currency,
         total: income.amount,
       });
     }
@@ -376,10 +379,10 @@ export async function generateMonthlyReport(
   }
 
   const incomesTotalARS = incomes
-    .filter((income) => income.currency !== "usd")
+    .filter((income) => readIncomeCurrency(income.currency) !== "usd")
     .reduce((sum, income) => sum + income.amount, 0);
   const incomesTotalUSD = incomes
-    .filter((income) => income.currency === "usd")
+    .filter((income) => readIncomeCurrency(income.currency) === "usd")
     .reduce((sum, income) => sum + income.amount, 0);
   const incomesUSD = buildUsdSuffix(incomesTotalARS, incomesTotalUSD, false);
 

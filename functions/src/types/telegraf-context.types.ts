@@ -1,8 +1,9 @@
 import { Scenes } from "telegraf";
-import { ServicePaymentMethod } from "./service.types";
+import { ServicePaymentMethod } from "../shared/types/service.types";
 import { BulkExpenseEntry } from "./expense.types";
-import { IncomeCurrency } from "./income.types";
-import { PendingFileType, CreditCardProcessor, PendingDescEntry, SessionExpenseEntry } from "./index";
+import { IncomeCurrency } from "../shared/types/income.types";
+import { PendingFileType, PendingDescEntry, SessionExpenseEntry } from "./index";
+import { CreditCardProcessor, UsdPaymentCurrency } from "../shared/types/card.types";
 
 /**
  * Persistent state for the income wizard, held in `ctx.wizard.state`.
@@ -212,7 +213,7 @@ export interface CardStmtWizardState {
   /** USD amount of the statement being paid; drives the ARS→USD receipt follow-up. */
   statementAmountUSD?: number;
   /** Currency used to settle the USD portion (payment and edit-USD flows). */
-  usdPaymentCurrency?: "usd" | "ars";
+  usdPaymentCurrency?: UsdPaymentCurrency;
   /** Exchange rate (TCV) entered when paying the USD portion in pesos. */
   exchangeRate?: number;
   /** New USD amount pending confirmation in the edit-USD flow. */

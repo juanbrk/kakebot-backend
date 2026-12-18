@@ -1,7 +1,7 @@
 import { Scenes, Markup } from "telegraf";
 import { KakebotContext, CategorizeWizardState } from "../../types/telegraf-context.types";
 import { PendingDescEntry } from "../../types/index";
-import { Expense } from "../../types/expense.types";
+import { Expense } from "../../shared/types/expense.types";
 import { getDb } from "../../services/db";
 import { replyOrEdit } from "../../helpers/telegram";
 import {
@@ -15,7 +15,8 @@ import {
   buildExpensePromptText,
 } from "../keyboards/category";
 import { getMessageText, normalizeUserText, MAX_ENTITY_NAME_LENGTH } from "../../helpers/wizard";
-import { escapeHtml, formatARS } from "../../helpers/format";
+import { escapeHtml } from "../../helpers/format";
+import { formatARS } from "../../shared/helpers/currency";
 import { log } from "../../helpers/logger";
 
 export const CATEGORIZE_SCENE_ID = "categorize-wizard";

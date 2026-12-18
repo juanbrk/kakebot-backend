@@ -3,12 +3,13 @@ import {
   Service,
   ServiceInstallment,
   ServicePaymentMethod,
-} from "../../types/service.types";
+} from "../../shared/types/service.types";
 import {
   BuildInstallmentListKeyboardParams,
   BuildInstallmentDetailKeyboardParams,
 } from "../../types/service.types";
-import { escapeHtml, formatARS, getMonthLabel, MONTH_NAMES } from "../../helpers/format";
+import { escapeHtml, getMonthLabel, MONTH_NAMES } from "../../helpers/format";
+import { formatARS } from "../../shared/helpers/currency";
 import { getYear } from "../../helpers/period";
 import { buildPaginatedKeyboardRows } from "./pagination";
 

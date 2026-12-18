@@ -12,9 +12,10 @@ escrita o deja un flujo trabado · **m** = mejora menor.
 | Check | Command | Falla = |
 |---|---|---|
 | Build | `cd functions && npm run build` | B |
-| Lint | `cd functions && npm run lint` | B si hay errores; los warnings solo si suben del baseline (120 al 2026-12-12) |
+| Lint | `cd functions && npm run lint` | B si hay errores; los warnings solo si suben del baseline (118 al 2026-12-17) |
 | Tipos de los tests | `cd functions && npm run typecheck` | B — Lint, Vitest y el build no ven los tipos de `*.test.ts` |
 | Tests | `cd functions && npm test` | B — CI bloquea el deploy si uno falla |
+| Paquete compartido | `cd functions && npm run build:shared` | B — CI falla; si `src/shared/` importa algo de afuera o usa un global de Node, la web no puede instalarlo |
 
 ## Review
 
@@ -34,8 +35,12 @@ escrita o deja un flujo trabado · **m** = mejora menor.
 ### Estructura (`hard-walls.md` §Code, `conventions.md`)
 - Nada de lógica en `bot/telegram.ts`: solo registra.
 - Handler nuevo en `bot/handlers/`, operación Firestore en `services/`, función pura en `helpers/`,
-  teclado en `bot/keyboards/`, tipo nuevo en `types/[entidad].types.ts` (nunca en `types/index.ts`).
+  teclado en `bot/keyboards/`, tipo nuevo en `types/[entidad].types.ts` (nunca en `types/index.ts`);
+  shape de un documento de Firestore en `shared/types/` (`shared-package.md`).
 - Helper nuevo: confirmar que no duplica uno de la tabla de helpers de `conventions.md`.
+- Cambio en un archivo de `src/shared/` que no sea test, sin subir `version` en
+  `functions/package.shared.json`: `publish-shared.yml` queda verde pero no publica y la web nunca
+  recibe el cambio → **M** (`shared-package.md` §Publicación).
 - Sin `await import()` dentro de funciones.
 
 ### Escenas — lo que `check-wizard-scene.js` no ve (`wizard-scenes.md` §16)

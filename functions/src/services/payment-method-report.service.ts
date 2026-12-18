@@ -1,6 +1,7 @@
-import { Service, ServiceInstallment, ServicePaymentMethod } from "../types/service.types";
+import { Service, ServiceInstallment, ServicePaymentMethod } from "../shared/types/service.types";
 import { getServicesByUser, getInstallmentsForMonth } from "./service.service";
-import { escapeHtml, formatARS, formatDueDateDayMonth, getCurrentMonth } from "../helpers/format";
+import { escapeHtml, formatDueDateDayMonth, getCurrentMonth } from "../helpers/format";
+import { formatARS } from "../shared/helpers/currency";
 
 const SECTION_LABEL: Record<ServicePaymentMethod, string> = {
   credit_card: "Tarjeta de Crédito",

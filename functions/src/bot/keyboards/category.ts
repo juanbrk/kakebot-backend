@@ -1,7 +1,8 @@
 import { Markup } from "telegraf";
-import { Category } from "../../types/index";
+import { Category } from "../../shared/types/category.types";
 import { BuildExpensePromptTextParams } from "../../types/category.types";
-import { escapeHtml, formatARS } from "../../helpers/format";
+import { escapeHtml } from "../../helpers/format";
+import { formatARS } from "../../shared/helpers/currency";
 
 export const CATEGORIES_PER_PAGE = 4;
 

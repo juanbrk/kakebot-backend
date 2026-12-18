@@ -4,7 +4,7 @@ import {
   CardStatementDocWizardState,
   CardStmtWizardState,
 } from "../../types/telegraf-context.types";
-import { CreditCard } from "../../types/index";
+import { CreditCard } from "../../shared/types/card.types";
 import { log } from "../../helpers/logger";
 import { replyOrEdit } from "../../helpers/telegram";
 import { escapeHtml } from "../../helpers/format";

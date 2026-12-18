@@ -1,5 +1,7 @@
 import * as admin from "firebase-admin";
-import { Income, IncomeCurrency, SaveIncomeParams } from "../types/income.types";
+import { SaveIncomeParams } from "../types/income.types";
+import { Income, IncomeCurrency } from "../shared/types/income.types";
+import { readIncomeCurrency } from "../shared/helpers/income-currency";
 import { getDb } from "./db";
 
 /**
@@ -58,7 +60,7 @@ export async function getMonthlyIncomes(
       id: doc.id,
       telegramUserId: data.telegramUserId,
       amount: data.amount,
-      currency: (data.currency as IncomeCurrency) ?? "ars",
+      currency: readIncomeCurrency(data.currency as IncomeCurrency | undefined),
       reason: data.reason,
       date: data.date,
       createdAt: data.createdAt,

@@ -231,8 +231,8 @@ En toda operación I/O: Firestore writes, GCS uploads, descargas de archivo, ser
 | Helper | Origen | Cuándo usar |
 |---|---|---|
 | `getMessageText(ctx)` | `helpers/wizard.ts` | Extraer texto — solo en escenas que leen texto; no importar en escenas 100% teclado/archivo |
-| `parseArgentineAmount(str)` | `helpers/parse-amount.ts` | Parsear montos |
-| `formatARS(amount)` | `helpers/format.ts` | Mostrar montos |
+| `parseArgentineAmount(str)` | `shared/helpers/parse-amount.ts` | Parsear montos |
+| `formatARS(amount)` | `shared/helpers/currency.ts` | Mostrar montos |
 | `MONTH_NAMES` | `helpers/format.ts` | Nombre de mes en castellano (0-based) |
 | `getDaysInMonth("YYYY-MM")` | `helpers/format.ts` | Validar día contra mes |
 | `buildBackdatedTimestamp("YYYY-MM")` | `helpers/format.ts` | Timestamp para registro retroactivo |

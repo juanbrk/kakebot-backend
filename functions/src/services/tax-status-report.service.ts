@@ -1,4 +1,4 @@
-import { TaxInstallment } from "../types/tax.types";
+import { TaxInstallment } from "../shared/types/tax.types";
 import { StatusReportEntry } from "../types/report.types";
 import { getTaxesByUser, getTaxInstallmentsForMonth } from "./tax.service";
 import { getCurrentMonth } from "../helpers/format";
