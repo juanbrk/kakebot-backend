@@ -1,8 +1,9 @@
+import { FamilyOwnedFields } from "./family.types";
 import { ServicePaymentMethod } from "./service.types";
 import { FirestoreTimestamp } from "./timestamp.types";
 
 /** A document of the `taxes` collection. */
-export interface Tax {
+export interface Tax extends FamilyOwnedFields {
   id?: string;
   telegramUserId: string;
   name: string;
@@ -12,7 +13,7 @@ export interface Tax {
 }
 
 /** A document of the `tax_installments` collection: one tax payment for one month. */
-export interface TaxInstallment {
+export interface TaxInstallment extends FamilyOwnedFields {
   id?: string;
   telegramUserId: string;
   taxId: string;

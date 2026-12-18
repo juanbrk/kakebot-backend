@@ -1,4 +1,6 @@
 export * from "./types/timestamp.types";
+export * from "./types/user.types";
+export * from "./types/family.types";
 export * from "./types/expense.types";
 export * from "./types/income.types";
 export * from "./types/usd-sale.types";

@@ -1,7 +1,8 @@
+import { FamilyOwnedFields } from "./family.types";
 import { FirestoreTimestamp } from "./timestamp.types";
 
 /** A document of the `usd_sales` collection. */
-export interface UsdSale {
+export interface UsdSale extends FamilyOwnedFields {
   id?: string;
   telegramUserId: string;
   amountUSD: number;
