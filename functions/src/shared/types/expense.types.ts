@@ -1,7 +1,8 @@
+import { FamilyOwnedFields } from "./family.types";
 import { FirestoreTimestamp } from "./timestamp.types";
 
 /** A document of the `expenses` collection. */
-export interface Expense {
+export interface Expense extends FamilyOwnedFields {
   id?: string;
   telegramUserId: string;
   description: string;

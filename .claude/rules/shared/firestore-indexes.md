@@ -53,6 +53,12 @@ service_installments query filters by (telegramUserId + dueMonth + serviceName)
 | `incomes` | `telegramUserId` ↑, `date` ↑ | ✅ | Monthly income report filtering |
 | `usd_sales` | `telegramUserId` ↑, `date` ↑ | ✅ | Monthly USD sale section + weighted average sale rate |
 
+**Gemelos con `familyId` (2026-12-18):** cada índice con `telegramUserId` tiene un gemelo con
+`familyId` en el mismo lugar (13 en total; `service_installments` conserva el orden
+`dueMonth`, `familyId`, `serviceName`). Los que no filtran por usuario (`serviceId`+`dueMonth`,
+`cardId`+`month`) no tienen gemelo. Los viejos se borran recién cuando las lecturas pasen a `familyId`
+(B6/B12). Los gemelos se deployan y quedan "Enabled" **antes** de deployar código que los consulte.
+
 ## Preferred Workflow
 
 **Always add new indexes to `firestore.indexes.json` BEFORE deploying to production.**

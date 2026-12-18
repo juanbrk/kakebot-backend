@@ -1,3 +1,4 @@
+import { FamilyOwnedFields } from "./family.types";
 import { FirestoreTimestamp } from "./timestamp.types";
 
 export type CreditCardProcessor = "VISA" | "MASTERCARD";
@@ -6,7 +7,7 @@ export type CreditCardProcessor = "VISA" | "MASTERCARD";
 export type UsdPaymentCurrency = "usd" | "ars";
 
 /** A document of the `credit_cards` collection. */
-export interface CreditCard {
+export interface CreditCard extends FamilyOwnedFields {
   id?: string;
   telegramUserId: string;
   lastFourDigits: string;
@@ -18,7 +19,7 @@ export interface CreditCard {
 }
 
 /** A document of the `card_statements` collection: one card's statement for one month. */
-export interface CardStatement {
+export interface CardStatement extends FamilyOwnedFields {
   id?: string;
   cardId: string;
   telegramUserId: string;

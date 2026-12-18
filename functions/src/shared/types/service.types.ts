@@ -1,10 +1,11 @@
+import { FamilyOwnedFields } from "./family.types";
 import { FirestoreTimestamp } from "./timestamp.types";
 
 /** How a service or tax gets paid. */
 export type ServicePaymentMethod = "credit_card" | "auto_debit" | "manual";
 
 /** A document of the `services` collection. */
-export interface Service {
+export interface Service extends FamilyOwnedFields {
   id?: string;
   telegramUserId: string;
   name: string;
@@ -14,7 +15,7 @@ export interface Service {
 }
 
 /** A document of the `service_installments` collection: one service bill for one month. */
-export interface ServiceInstallment {
+export interface ServiceInstallment extends FamilyOwnedFields {
   id?: string;
   telegramUserId: string;
   serviceId: string;

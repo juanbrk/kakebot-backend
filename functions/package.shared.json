@@ -1,6 +1,6 @@
 {
   "name": "@juanbrk/kakebot-shared",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tipos de documentos de Firestore y helpers de plata compartidos entre el bot de KakeBot y la web",
   "license": "UNLICENSED",
   "main": "index.js",
