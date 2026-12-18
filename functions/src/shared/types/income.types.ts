@@ -9,10 +9,10 @@ export interface Income {
   telegramUserId: string;
   amount: number;
   /**
-   * Missing on incomes saved before the field existed: read a missing value as "ars".
-   * There is no backfill, so every reader normalizes on read.
+   * Missing on incomes saved before the field existed, and there is no backfill.
+   * Read it through `readIncomeCurrency` (`shared/helpers/income-currency.ts`), never directly.
    */
-  currency: IncomeCurrency;
+  currency?: IncomeCurrency;
   reason: string;
   date: FirestoreTimestamp;
   createdAt: FirestoreTimestamp;

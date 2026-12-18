@@ -11,7 +11,7 @@ lo instala como paquete `@juanbrk/kakebot-shared`.
 | Shapes de documentos de Firestore (`shared/types/[entidad].types.ts`): `Expense`, `Income`, `Service`, `ServiceInstallment`, `Tax`, `TaxInstallment`, `CreditCard`, `CardStatement`, `UsdSale`, `Category`, `SubcategoryMapping` | `*Params` de services y keyboards (`types/[entidad].types.ts`) |
 | Uniones de dominio que se guardan: `IncomeCurrency`, `ServicePaymentMethod`, `CreditCardProcessor`, `UsdPaymentCurrency`, `CategoryType` | Uniones de pantalla que no se guardan (`StatementCurrency`, `PendingFileType`) |
 | `FirestoreTimestamp` | Session, WizardState, `KakebotContext` y todo lo de Telegraf |
-| Helpers de plata (`shared/helpers/`): `parseArgentineAmount` (`parse-amount.ts`), `formatARS` y `formatUSD` (`currency.ts`) | Helpers que arman texto de Telegram o usan Firestore: `parseExpenseMessage`, `formatIncomeAmount`, `escapeHtml`, `buildBackdatedTimestamp`, … (`helpers/`) |
+| Helpers de plata (`shared/helpers/`): `parseArgentineAmount` (`parse-amount.ts`), `formatARS` y `formatUSD` (`currency.ts`), `readIncomeCurrency` (`income-currency.ts`) | Helpers que arman texto de Telegram o usan Firestore: `parseExpenseMessage`, `formatIncomeAmount`, `escapeHtml`, `buildBackdatedTimestamp`, … (`helpers/`) |
 | | Salidas de reportes armadas para Telegram (`MonthlyReport`, `UpcomingDue*`) |
 
 Regla: si la web lo lee de Firestore o lo necesita para calcular igual que el bot, va en `shared/`.
@@ -81,8 +81,10 @@ no `admin.firestore.Timestamp`. Los `*Params` que escriben una fecha nueva sigue
 
 1. Editar `shared/types/[entidad].types.ts`. Si la entidad es nueva, crear el archivo y sumarlo a
    `shared/index.ts`.
-2. Un campo que los documentos viejos no tienen va opcional, o con JSDoc que diga cómo leer el
-   faltante (ej. `Income.currency` → `"ars"`): la web no comparte la normalización del bot.
+2. Un campo que los documentos viejos no tienen va **opcional** (`?`), nunca obligatorio con un
+   JSDoc que explique el faltante: la web castea `doc.data()` al tipo y TypeScript no le avisaría.
+   Si el faltante tiene un valor por defecto, la lectura va en un helper de `shared/helpers/` que
+   usan el bot y la web (ej. `Income.currency` → `readIncomeCurrency`, `"ars"` si falta).
 3. Subir `version` en `functions/package.shared.json` en el mismo PR (ver §Publicación).
 
 ## Publicación

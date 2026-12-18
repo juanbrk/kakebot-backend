@@ -2,6 +2,7 @@ import * as admin from "firebase-admin";
 import { getDb } from "./db";
 import { escapeHtml, formatIncomeAmount, MONTH_NAMES } from "../helpers/format";
 import { formatARS, formatUSD } from "../shared/helpers/currency";
+import { readIncomeCurrency } from "../shared/helpers/income-currency";
 import { getServicesByUser, getInstallmentsForMonth } from "./service.service";
 import { getMonthlyIncomes } from "./income.service";
 import { getTaxInstallmentsForMonth, getTaxById } from "./tax.service";
@@ -83,7 +84,8 @@ function groupIncomesByReasonAndCurrency(incomes: Income[]): GroupedIncome[] {
   );
 
   for (const income of chronologicalIncomes) {
-    const groupKey = `${income.reason.toLowerCase().trim()}|${income.currency}`;
+    const currency = readIncomeCurrency(income.currency);
+    const groupKey = `${income.reason.toLowerCase().trim()}|${currency}`;
     const existingGroup = groups.get(groupKey);
 
     if (existingGroup) {
@@ -91,7 +93,7 @@ function groupIncomesByReasonAndCurrency(incomes: Income[]): GroupedIncome[] {
     } else {
       groups.set(groupKey, {
         displayReason: income.reason,
-        currency: income.currency,
+        currency,
         total: income.amount,
       });
     }
@@ -377,10 +379,10 @@ export async function generateMonthlyReport(
   }
 
   const incomesTotalARS = incomes
-    .filter((income) => income.currency !== "usd")
+    .filter((income) => readIncomeCurrency(income.currency) !== "usd")
     .reduce((sum, income) => sum + income.amount, 0);
   const incomesTotalUSD = incomes
-    .filter((income) => income.currency === "usd")
+    .filter((income) => readIncomeCurrency(income.currency) === "usd")
     .reduce((sum, income) => sum + income.amount, 0);
   const incomesUSD = buildUsdSuffix(incomesTotalARS, incomesTotalUSD, false);
 

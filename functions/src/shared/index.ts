@@ -8,3 +8,4 @@ export * from "./types/card.types";
 export * from "./types/category.types";
 export * from "./helpers/parse-amount";
 export * from "./helpers/currency";
+export * from "./helpers/income-currency";

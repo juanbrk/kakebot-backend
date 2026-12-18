@@ -265,6 +265,7 @@ Or use Grep tool to search `functions/src/helpers/` and `functions/src/shared/he
 | `MAX_INCOME_REASON_LENGTH` | `helpers/wizard.ts` | 30-char cap for income reason |
 | `MAX_EXPENSE_DESCRIPTION_LENGTH` | `helpers/wizard.ts` | 100-char cap for expense description |
 | `parseArgentineAmount(input)` | `shared/helpers/parse-amount.ts` | Argentine-format string → number |
+| `readIncomeCurrency(storedCurrency)` | `shared/helpers/income-currency.ts` | Moneda de un ingreso guardado, `"ars"` si falta el campo (ingresos previos a `currency`, sin backfill). Toda lectura de `Income.currency` pasa por acá |
 | `parseExpenseMessage(input)` | `helpers/parse-amount.ts` | "desc amount" → `{ description, amount }` (normalizes description internally) |
 | `replyOrEdit(ctx, text, extra?)` | `helpers/telegram.ts` | Edit message when triggered from a callback, else reply. Swallows every edit error, but only the double-tap "not modified" is silent — any other reason is logged as `log.warn`. Use for EVERY cosmetic edit (no preceding write): menu navigation, re-rendering screens, consuming a button. |
 | `editOrReply(ctx, text, extra?)` | `helpers/telegram.ts` | Edit message; on any edit failure other than "not modified", fall back to a fresh reply. Use at write-then-edit sites so a failed edit never abandons a flow after data was persisted. |
