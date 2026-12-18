@@ -1,5 +1,16 @@
 # Session Log
 
+## 2026-12-17 – 2026-12-18: Paquete compartido `@juanbrk/kakebot-shared` — completo, falta verificar post-merge
+
+### Completado
+- `functions/src/shared/`: shapes de documentos de Firestore y helpers de plata (`parseArgentineAmount`, `formatARS`, `formatUSD`) con tests; el bot los importa como fuente, sin copias ni cambio de comportamiento.
+- Lint impide que `shared/` importe paquetes o archivos de afuera; `npm run build:shared` arma el paquete y CI lo corre en cada push.
+- `publish-shared.yml` publica en GitHub Packages desde `main` solo si la versión es nueva; bump manual; impacto en la web documentado. Callables diferidas: no existe ninguna.
+- Technician-check: T1 arreglado (`Income.currency` opcional + `readIncomeCurrency`), T2/T3 diferidos. QA en botitio_testitoBot OK; `/audit-pr` APPROVE sin hallazgos.
+
+### Pendiente
+- Post-merge: primer publish verde (0.1.0) y re-run manual que saltee con warning.
+
 ## 2026-12-11 – 2026-12-14: `/audit-pr` con checklist por proyecto, personas reducidas, historial fuera de `rules/`
 
 ### Completado

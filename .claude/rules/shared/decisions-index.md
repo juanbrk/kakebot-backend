@@ -3,8 +3,7 @@
 Una línea por decisión vigente que no vive ya en otro archivo de `rules/`. Detalle y motivo: la entrada con la misma fecha en `.claude/memory/memory-decisions.md` (leer solo cuando se toca ese tema).
 Decisión nueva → entrada completa allá + una línea acá. Decisión superada → se borra su línea.
 
-- **2026-12-18** `Income.currency` opcional en el tipo compartido; toda lectura pasa por `readIncomeCurrency` (`"ars"` si falta).
-- **2026-12-17** Shapes de Firestore y helpers de plata en `functions/src/shared/` (bot importa fuente, web instala paquete); fechas como `FirestoreTimestamp` estructural; CI publica solo si la versión no existe, bump manual sin changesets, web con versión exacta. Reglas en `shared/shared-package.md`.
+- **2026-12-17** Shapes de Firestore y helpers de plata en `functions/src/shared/` (bot importa fuente, web instala paquete); fechas como `FirestoreTimestamp` estructural; CI publica solo si la versión no existe, bump manual sin changesets, web con versión exacta; campo que falta en docs viejos va opcional (`Income.currency` → `readIncomeCurrency`, `"ars"` si falta). Reglas en `shared/shared-package.md`.
 - **2026-12-12** `/audit-pr` revisa contra `.claude/review-checklist.md` (actualizarlo cuando cambia una regla que los hooks no ven); personas: 4, fuente única `~/.claude/commands/`.
 - **2026-12-07** Tests con Vitest solo para helpers puros (lógica de negocio → `helpers/`); excluidos del build vía `tsconfig.build.json`, no de `tsconfig.json`; gate solo en GitHub Actions; Node 22 en `.nvmrc`. Reglas en `shared/testing.md`.
 - **2026-10-19** Detalle del reporte mensual: VENTA DE USD solo con el total; ver cada venta queda para un acceso propio.
