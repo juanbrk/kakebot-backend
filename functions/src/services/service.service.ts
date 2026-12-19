@@ -1,6 +1,6 @@
 import * as admin from "firebase-admin";
 import { getDb } from "./db";
-import { SaveInstallmentParams } from "../types/service.types";
+import { CreateServiceParams, SaveInstallmentParams } from "../types/service.types";
 import {
   Service,
   ServiceInstallment,
@@ -8,15 +8,25 @@ import {
 } from "../shared/types/service.types";
 import { buildDueDate, getDaysInMonth } from "../helpers/format";
 
-export async function createService(
-  telegramUserId: string,
-  name: string
-): Promise<string> {
+/**
+ * Creates a service owned by the actor's family and returns its Firestore ID.
+ *
+ * @param {CreateServiceParams} params - Owner, actor and name of the service
+ * @return {Promise<string>} Firestore ID of the created service
+ */
+export async function createService({
+  telegramUserId,
+  familyId,
+  createdByUserId,
+  name,
+}: CreateServiceParams): Promise<string> {
   const normalizedName = name.toLowerCase().trim();
   const docRef = await getDb()
     .collection("services")
     .add({
       telegramUserId,
+      familyId,
+      createdByUserId,
       name,
       normalizedName,
       createdAt: admin.firestore.Timestamp.now(),
@@ -106,6 +116,8 @@ export async function deleteService(serviceId: string): Promise<void> {
  */
 export async function saveInstallment({
   telegramUserId,
+  familyId,
+  createdByUserId,
   serviceId,
   serviceName,
   amount,
@@ -116,6 +128,8 @@ export async function saveInstallment({
     .collection("service_installments")
     .add({
       telegramUserId,
+      familyId,
+      createdByUserId,
       serviceId,
       serviceName,
       amount,

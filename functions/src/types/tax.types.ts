@@ -1,10 +1,11 @@
 import { ServicePaymentMethod } from "../shared/types/service.types";
 import { TaxInstallment } from "../shared/types/tax.types";
+import { WriteActor } from "./family.types";
 
 /**
  * Parameters for createTax.
  */
-export interface CreateTaxParams {
+export interface CreateTaxParams extends WriteActor {
   telegramUserId: string;
   name: string;
   paymentMethod?: ServicePaymentMethod;
@@ -22,7 +23,7 @@ export interface UpdateTaxPaymentMethodParams {
 /**
  * Parameters for saving a tax installment.
  */
-export interface SaveTaxInstallmentParams {
+export interface SaveTaxInstallmentParams extends WriteActor {
   telegramUserId: string;
   taxId: string;
   taxName: string;
