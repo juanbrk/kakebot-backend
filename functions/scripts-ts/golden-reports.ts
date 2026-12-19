@@ -11,6 +11,7 @@ import * as admin from "firebase-admin";
 import * as fs from "fs";
 import * as path from "path";
 import { generateMonthlyReport } from "../src/services/report.service";
+import { readFlag } from "./cli-args";
 import { GoldenReportsArgs, GoldenReportsTarget } from "./golden-reports.types";
 
 const SOURCE_MONTH_FIELDS: Array<{ collection: string; field: string; isTimestamp: boolean }> = [
@@ -21,17 +22,6 @@ const SOURCE_MONTH_FIELDS: Array<{ collection: string; field: string; isTimestam
   { collection: "tax_installments", field: "dueMonth", isTimestamp: false },
   { collection: "card_statements", field: "month", isTimestamp: false },
 ];
-
-/**
- * Reads the value of `--name value` from the command line.
- *
- * @param {string} name - Flag name without the leading dashes
- * @return {string | undefined} The value, or undefined if the flag is absent
- */
-function readFlag(name: string): string | undefined {
-  const index = process.argv.indexOf(`--${name}`);
-  return index === -1 ? undefined : process.argv[index + 1];
-}
 
 /**
  * Parses the command line into the script arguments.

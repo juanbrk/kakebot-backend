@@ -1,6 +1,7 @@
 import { Scenes, Markup } from "telegraf";
 import { KakebotContext, ExpenseWizardState } from "../../types/telegraf-context.types";
 import { saveExpense } from "../../services/expense.service";
+import { getWriteActor } from "../../services/write-actor.service";
 import { parseExpenseMessage } from "../../helpers/parse-amount";
 import { parseArgentineAmount } from "../../shared/helpers/parse-amount";
 import { escapeHtml, buildBackdatedTimestamp, MONTH_NAMES } from "../../helpers/format";
@@ -193,7 +194,8 @@ async function handleConfirm(ctx: KakebotContext): Promise<void> {
   const expenseDate = state.reportMonth ? buildBackdatedTimestamp(state.reportMonth) : undefined;
 
   try {
-    const categoryId = await saveExpense({ telegramUserId, description, amount, date: expenseDate });
+    const actor = await getWriteActor(ctx);
+    const categoryId = await saveExpense({ telegramUserId, ...actor, description, amount, date: expenseDate });
     const categoryLabel = categoryId ? ` (${categoryId})` : "";
     await ctx.reply(`✅ Gasto registrado: ${description}  ${formatARS(amount)}${categoryLabel}`);
     await ctx.scene.leave();

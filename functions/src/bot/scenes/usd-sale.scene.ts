@@ -6,6 +6,7 @@ import { formatARS, formatUSD } from "../../shared/helpers/currency";
 import { log } from "../../helpers/logger";
 import { buildUsdSaleConfirmKeyboard, buildUsdSaleConfirmText } from "../keyboards/usd-sale";
 import { saveUsdSale } from "../../services/usd-sale.service";
+import { getWriteActor } from "../../services/write-actor.service";
 import { editOrReply, replyOrEdit } from "../../helpers/telegram";
 
 export const USD_SALE_SCENE_ID = "usd-sale-wizard";
@@ -139,7 +140,8 @@ async function handleConfirm(ctx: KakebotContext): Promise<void> {
   const exchangeRate = state.exchangeRate as number;
 
   try {
-    await saveUsdSale({ telegramUserId, amountUSD, exchangeRate });
+    const actor = await getWriteActor(ctx);
+    await saveUsdSale({ telegramUserId, ...actor, amountUSD, exchangeRate });
     const amountARS = amountUSD * exchangeRate;
     await editOrReply(
       ctx,

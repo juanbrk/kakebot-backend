@@ -12,6 +12,8 @@ import { getDb } from "./db";
  */
 export async function saveUsdSale({
   telegramUserId,
+  familyId,
+  createdByUserId,
   amountUSD,
   exchangeRate,
 }: SaveUsdSaleParams): Promise<string> {
@@ -20,6 +22,8 @@ export async function saveUsdSale({
 
   const docRef = await getDb().collection("usd_sales").add({
     telegramUserId,
+    familyId,
+    createdByUserId,
     amountUSD,
     exchangeRate,
     amountARS,

@@ -11,6 +11,8 @@ import { getDb } from "./db";
  */
 export async function saveIncome({
   telegramUserId,
+  familyId,
+  createdByUserId,
   amount,
   currency,
   reason,
@@ -20,6 +22,8 @@ export async function saveIncome({
 
   const docRef = await getDb().collection("incomes").add({
     telegramUserId,
+    familyId,
+    createdByUserId,
     amount,
     currency,
     reason,
