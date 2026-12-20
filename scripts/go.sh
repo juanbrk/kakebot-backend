@@ -27,10 +27,15 @@ select ENV in "Test (botitio_testitoBot)" "Prod (kakebot)" "Salir"; do
           "Set polling")
             npm run --prefix "$FUNCTIONS_DIR" build || exit 1
             cd "$FUNCTIONS_DIR" || exit 1
+            # The emulator runs outside concurrently: concurrently forwards Ctrl-C to its children,
+            # so the emulator would get it twice and the second one aborts --export-on-exit.
+            firebase emulators:start --only firestore,storage \
+              --import=../emulator-data --export-on-exit=../emulator-data &
+            EMULATOR_PID=$!
             "$FUNCTIONS_DIR/node_modules/.bin/concurrently" \
-              "firebase emulators:start --only firestore,storage --import=../emulator-data --export-on-exit=../emulator-data" \
               "./node_modules/.bin/tsc -p tsconfig.build.json --watch --preserveWatchOutput" \
               "node --watch -r dotenv/config lib/dev.js"
+            wait "$EMULATOR_PID"
             break
             ;;
 

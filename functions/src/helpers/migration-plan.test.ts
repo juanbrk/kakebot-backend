@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { chunkItems, FAMILY_OWNED_COLLECTIONS, MAX_BATCH_SIZE, planOwnershipBackfill } from "./migration-plan";
+import {
+  chunkItems,
+  FAMILY_OWNED_COLLECTIONS,
+  isScopedByTelegramUser,
+  MAX_BATCH_SIZE,
+  planOwnershipBackfill,
+} from "./migration-plan";
 
 describe("planOwnershipBackfill", () => {
   const owner = { familyId: "fam1", createdByUserId: "user1" };
@@ -51,5 +57,16 @@ describe("chunkItems", () => {
 describe("FAMILY_OWNED_COLLECTIONS", () => {
   it("cubre las 11 colecciones con propiedad de familia, sin repetir", () => {
     expect(new Set(FAMILY_OWNED_COLLECTIONS).size).toBe(11);
+  });
+});
+
+describe("isScopedByTelegramUser", () => {
+  it("categories no se filtra por usuario: no tiene telegramUserId y hoy es global", () => {
+    expect(isScopedByTelegramUser("categories")).toBe(false);
+  });
+
+  it("el resto de las colecciones con propiedad de familia se filtra por usuario", () => {
+    const scoped = FAMILY_OWNED_COLLECTIONS.filter((collection) => collection !== "categories");
+    expect(scoped.every(isScopedByTelegramUser)).toBe(true);
   });
 });

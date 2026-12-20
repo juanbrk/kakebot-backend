@@ -76,7 +76,7 @@ Separate env files:
 - Firestore: port 8080
 - UI: port 4000
 - Ambos modos de `npm run go` importan/exportan seed data de `emulator-data/` automáticamente
-- Seed data persists between sessions automatically
+- Seed data persists between sessions automatically — **solo si el emulador se cierra con un único Ctrl-C** (export on exit). Un segundo SIGINT aborta el export y se pierde todo lo escrito desde el último. Por eso "Set polling" corre el emulador en segundo plano y **no** dentro de `concurrently`: `concurrently` reenvía el Ctrl-C a sus hijos y el emulador lo recibía dos veces (reproducido 2026-12-19). No volver a meterlo en `concurrently`; y al cortar, esperar a `Export complete` sin apretar Ctrl-C otra vez. Síntoma desde las familias (T1): todo guardado falla con `No user with family … run the seed migration`. Salida: `npm run migrate:family -- seed --name "Juan" --apply` y `npm run migrate:family -- backfill --apply` (apuntan al emulador por defecto), y después cortar con Ctrl-C para que quede exportado
 
 ⚠️ **Nunca matar el emulador de Storage por puerto.** `lsof -ti:9199 | xargs kill -9` no mata "el emulador de Storage": mata al proceso del CLI de Firebase, que lo hospeda in-process. El emulador de Firestore es un proceso Java aparte, queda huérfano agarrado a 8080/9150, y el próximo `npm run go` falla con `Port 8080 is not open on localhost` — mensaje engañoso: significa **ocupado**, no libre. Salida: `kill <pid-java>` (buscarlo con `lsof -nP -iTCP -sTCP:LISTEN | grep :8080`), y cortar la corrida vieja antes de arrancar otra para no dejar dos bots haciendo long-polling.
 

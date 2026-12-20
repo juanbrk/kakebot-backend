@@ -15,6 +15,22 @@ export const FAMILY_OWNED_COLLECTIONS = [
   "subcategory_mappings",
 ] as const;
 
+/**
+ * Collections without `telegramUserId`: global before families, so every document goes to the
+ * migrated family. Correct while there is a single user; a second one only exists after T3.
+ */
+const COLLECTIONS_WITHOUT_TELEGRAM_USER = ["categories"];
+
+/**
+ * Tells whether the backfill finds a collection's documents by `telegramUserId`.
+ *
+ * @param {string} collection - Collection name
+ * @return {boolean} false when the collection has no `telegramUserId` and is migrated whole
+ */
+export function isScopedByTelegramUser(collection: string): boolean {
+  return !COLLECTIONS_WITHOUT_TELEGRAM_USER.includes(collection);
+}
+
 /** Firestore allows 500 writes per batch; 400 leaves headroom. */
 export const MAX_BATCH_SIZE = 400;
 

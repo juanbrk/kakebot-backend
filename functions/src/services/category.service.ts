@@ -2,10 +2,11 @@ import * as admin from "firebase-admin";
 import { Context } from "telegraf";
 import { PendingDescEntry, SessionExpenseEntry } from "../types/index";
 import { Category } from "../shared/types/category.types";
-import { CategorizeWizardState } from "../types/telegraf-context.types";
+import { CategorizeWizardState, KakebotContext } from "../types/telegraf-context.types";
 import { Expense } from "../shared/types/expense.types";
 import { AssignCategoryParams } from "../types/category.types";
 import { getDb } from "./db";
+import { getWriteActor } from "./write-actor.service";
 import { formatARS } from "../shared/helpers/currency";
 import {
   buildCategoryKeyboard, buildExpensePromptText,
@@ -25,11 +26,17 @@ export async function fetchExpenseCategories(): Promise<Category[]> {
 }
 
 /**
- * Assigns a category to all expenses with a normalized description.
+ * Assigns a category to all expenses with a normalized description and saves the mapping,
+ * owned by the actor's family, so future expenses with that description get it automatically.
  * Mutates wizardState in-place to advance to the next pending description.
+ *
+ * @param {AssignCategoryParams} params - Owner, actor, description, category and wizard state
+ * @return {Promise<void>}
  */
 export async function assignCategoryToDesc({
   telegramUserId,
+  familyId,
+  createdByUserId,
   normalizedDesc,
   displayName,
   categoryId,
@@ -62,6 +69,8 @@ export async function assignCategoryToDesc({
       displayName,
       categoryId,
       telegramUserId,
+      familyId,
+      createdByUserId,
       createdAt: admin.firestore.Timestamp.now(),
     }
   );
@@ -248,26 +257,29 @@ async function finishCategorizingFlow(
 }
 
 /**
- * Creates a new category, assigns it to the current expense description, and advances.
+ * Creates a category owned by the actor's family, assigns it to the current expense
+ * description, and advances.
  * Returns "continue" if more items remain, "done" if categorization is complete.
  *
- * @param {Context} ctx - Telegraf context.
+ * @param {KakebotContext} ctx - Telegraf context.
  * @param {CategorizeWizardState} wizardState - Current wizard state (mutated in-place).
  * @param {string} categoryName - Name for the new category.
  * @return {Promise<"continue" | "done">} Flow status.
  */
 export async function handleNewCategoryInput(
-  ctx: Context,
+  ctx: KakebotContext,
   wizardState: CategorizeWizardState,
   categoryName: string
 ): Promise<"continue" | "done"> {
   const telegramUserId = ctx.from?.id.toString() ?? "";
   const newCategoryId = categoryName.toLowerCase().replace(/\s+/g, "_");
+  const actor = await getWriteActor(ctx);
 
   const newCategory: Category = {
     id: newCategoryId,
     name: categoryName,
     type: "expense",
+    ...actor,
   };
 
   await getDb().collection("categories").doc(newCategoryId).set(newCategory);
@@ -280,6 +292,7 @@ export async function handleNewCategoryInput(
 
   await assignCategoryToDesc({
     telegramUserId,
+    ...actor,
     normalizedDesc: wizardState.currentDesc,
     displayName: wizardState.currentDisplayName,
     categoryId: newCategoryId,

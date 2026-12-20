@@ -16,6 +16,7 @@ import * as admin from "firebase-admin";
 import {
   chunkItems,
   FAMILY_OWNED_COLLECTIONS,
+  isScopedByTelegramUser,
   MAX_BATCH_SIZE,
   planOwnershipBackfill,
 } from "../src/helpers/migration-plan";
@@ -81,18 +82,19 @@ async function runSeed({ telegramUserId, displayName, shouldApply }: MigrateFami
 }
 
 /**
- * Collects the documents of one collection that still lack ownership fields.
+ * Collects the documents of one collection that still lack ownership fields: the owner's
+ * documents, or all of them when the collection has no `telegramUserId` (categories).
  *
  * @param {string} collection - Collection name
  * @param {KakebotUser} owner - The user whose documents are migrated
  * @return {Promise<PendingBackfillWrite[]>} One entry per document that needs a write
  */
 async function collectPendingWrites(collection: string, owner: KakebotUser): Promise<PendingBackfillWrite[]> {
-  const snapshot = await admin
-    .firestore()
-    .collection(collection)
-    .where("telegramUserId", "==", owner.telegramUserId)
-    .get();
+  const collectionRef = admin.firestore().collection(collection);
+  const query = isScopedByTelegramUser(collection) ?
+    collectionRef.where("telegramUserId", "==", owner.telegramUserId) :
+    collectionRef;
+  const snapshot = await query.get();
   const pending: PendingBackfillWrite[] = [];
   for (const doc of snapshot.docs) {
     const patch = planOwnershipBackfill({
