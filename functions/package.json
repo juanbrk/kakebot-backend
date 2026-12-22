@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.scripts.json",
     "migrate:family": "tsx -r dotenv/config scripts-ts/migrate-family.ts",
     "golden:reports": "tsx -r dotenv/config scripts-ts/golden-reports.ts",
+    "golden:verify": "tsx -r dotenv/config scripts-ts/verify-golden-reports.ts",
     "go": "bash ../scripts/go.sh",
     "shell": "npm run build && firebase functions:shell",
     "start": "npm run shell",
