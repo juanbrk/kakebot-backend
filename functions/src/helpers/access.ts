@@ -1,5 +1,8 @@
 import { AccessDecision, AccessMode, DecideAccessParams } from "../types/access.types";
 
+/** `/start`, alone, with a payload, or addressed as `/start@botname`. */
+const START_COMMAND_REGEX = /^\/start(@\w+)?(\s|$)/;
+
 /**
  * Normalizes the `mode` stored in `app_config/access`. Only the exact value "open" opens the
  * bot: a missing doc, a missing field or a typo all fail closed.
@@ -25,4 +28,15 @@ export function decideAccess({ isKnownUser, mode, isStartCommand }: DecideAccess
   }
   const canSelfRegister = mode === "open" && isStartCommand;
   return canSelfRegister ? "create-family-of-one" : "ignore";
+}
+
+/**
+ * Tells whether a message is the `/start` command. Needed because the auth middleware runs
+ * before any command handler, so it cannot rely on `bot.start`.
+ *
+ * @param {string | undefined} messageText - Text of the message, undefined for non-text updates
+ * @return {boolean} True for `/start` with or without payload
+ */
+export function isStartCommand(messageText: string | undefined): boolean {
+  return messageText !== undefined && START_COMMAND_REGEX.test(messageText);
 }
