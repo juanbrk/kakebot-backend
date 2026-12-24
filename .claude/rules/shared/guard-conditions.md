@@ -47,7 +47,7 @@ if (!isValidServiceDayInput) {
 
 Use a descriptive `is*` or `should*` prefix:
 - `isValidInput`
-- `isAuthorizedUser`
+- `isFromTelegram`
 - `shouldProcessRequest`
 - `canProceedWithSave`
 - `hasRequiredFields`

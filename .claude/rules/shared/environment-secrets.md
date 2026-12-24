@@ -42,8 +42,28 @@ Luego: `npm run go → Prod → Sync secrets`
 | Variable | GitHub Secret | GCloud Secret | Última actualización |
 |----------|--------------|----------------|----------------------|
 | `TELEGRAM_BOT_TOKEN` | ✅ | ✅ | 2026-03-01 |
-| `AUTHORIZED_USER_ID` | ✅ | ✅ | 2026-03-02 |
+| `AUTHORIZED_USER_ID` | ✅ | ✅ | 2026-03-02 — el bot ya no la lee: solo la usan los scripts de `functions/scripts-ts/` como dueño por defecto |
+| `TELEGRAM_WEBHOOK_SECRET` | ✅ | ⚠️ pendiente (Sync secrets) | 2026-12-24 |
 | `GCS_BUCKET` | ⚠️ actualizar | ✅ `kakebot-972c2.firebasestorage.app` | 2026-04-04 |
+
+## Secreto del webhook (`TELEGRAM_WEBHOOK_SECRET`)
+
+Telegram lo manda en el header `X-Telegram-Bot-Api-Secret-Token` de cada update y `index.ts` responde
+401 si falta o no coincide. Con la variable vacía rechaza **todo**, Telegram incluido.
+
+- Formato: 1 a 256 caracteres `A-Z a-z 0-9 _ -`, sin comillas. Generar con `openssl rand -hex 32`.
+- Un valor por bot: el de `.env.prod` es el mismo que el GitHub Secret; `.env.test` lleva otro, y solo
+  hace falta para "Iniciar desarrollo webhook" (el polling no pasa por el webhook).
+- `scripts/set-webhook.sh` lo registra en Telegram; con `--check` solo valida el `.env`. CI y
+  `npm run go` corren `--check` antes del deploy y el registro después.
+- **Rotarlo exige deploy + registro juntos** (los dos caminos de arriba ya lo hacen). Entre uno y otro
+  el bot responde 401 por un momento; Telegram reintenta.
+- Síntoma de secreto desfasado: el bot no responde y el log muestra
+  `Rejected webhook request without a valid secret token`. Salida: `bash scripts/set-webhook.sh` con el
+  `.env` de ese bot activo.
+
+⚠️ "Sync secrets" saltea una variable que no está en `.env.prod` y borra `.pending-secrets` igual:
+cargarla ahí antes de correrlo.
 
 ## Google Cloud Secrets Manager
 
