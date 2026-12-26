@@ -91,9 +91,8 @@ async function runSeed({ telegramUserId, displayName, shouldApply }: MigrateFami
  */
 async function collectPendingWrites(collection: string, owner: KakebotUser): Promise<PendingBackfillWrite[]> {
   const collectionRef = admin.firestore().collection(collection);
-  const query = isScopedByTelegramUser(collection) ?
-    collectionRef.where("telegramUserId", "==", owner.telegramUserId) :
-    collectionRef;
+  const ownerDocs = collectionRef.where("telegramUserId", "==", owner.telegramUserId);
+  const query = isScopedByTelegramUser(collection) ? ownerDocs : collectionRef;
   const snapshot = await query.get();
   const pending: PendingBackfillWrite[] = [];
   for (const doc of snapshot.docs) {
