@@ -1,7 +1,8 @@
 import { CardStatement, CreditCardProcessor, UsdPaymentCurrency } from "../shared/types/card.types";
 import { FirestoreTimestamp } from "../shared/types/timestamp.types";
+import { WriteActor } from "./family.types";
 
-export interface CreateCardParams {
+export interface CreateCardParams extends WriteActor {
   telegramUserId: string;
   lastFourDigits: string;
   bank: string;
@@ -10,7 +11,7 @@ export interface CreateCardParams {
   expiryYear: number;
 }
 
-export interface CreateStatementParams {
+export interface CreateStatementParams extends WriteActor {
   cardId: string;
   telegramUserId: string;
   month: string;

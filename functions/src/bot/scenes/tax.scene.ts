@@ -28,6 +28,7 @@ import {
   clearTaxReceiptUrl,
 } from "../../services/tax.service";
 import { uploadTaxReceipt, deleteFromUrl, extractGcsPath } from "../../services/storage.service";
+import { getWriteActor } from "../../services/write-actor.service";
 import { downloadFile } from "../handlers/photo";
 
 export const TAX_SCENE_ID = "tax-wizard";
@@ -286,8 +287,10 @@ async function stepHandleInstallmentDueDay(ctx: KakebotContext): Promise<void> {
   const [year, month] = selectedMonth.split("-");
   const dueDate = buildDueDate(parseInt(year, 10), parseInt(month, 10), day);
 
+  const actor = await getWriteActor(ctx);
   const installmentId = await saveTaxInstallment({
     telegramUserId,
+    ...actor,
     taxId,
     taxName,
     amount: amount as number,
@@ -445,8 +448,10 @@ async function handlePaymentMethod(ctx: KakebotContext): Promise<void> {
     return;
   }
 
+  const actor = await getWriteActor(ctx);
   const taxId = await createTax({
     telegramUserId,
+    ...actor,
     name,
     paymentMethod: method,
   });

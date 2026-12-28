@@ -36,6 +36,7 @@ import {
   uploadStatementPaymentReceipt,
   uploadStatementPaymentReceiptUSD,
 } from "../../services/storage.service";
+import { getWriteActor } from "../../services/write-actor.service";
 import { downloadFile } from "../handlers/photo";
 
 export const CARD_STMT_SCENE_ID = "card-stmt-wizard";
@@ -898,9 +899,11 @@ async function handleConfirm(ctx: KakebotContext): Promise<void> {
 
   let statementId: string;
   try {
+    const actor = await getWriteActor(ctx);
     statementId = await createStatement({
       cardId: state.cardId!,
       telegramUserId,
+      ...actor,
       month: stmtMonth,
       amountARS: state.amountARS as number,
       amountUSD: state.amountUSD || 0,

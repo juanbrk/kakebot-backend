@@ -27,6 +27,7 @@ import {
   saveInvoiceUrl,
 } from "../../services/service.service";
 import { uploadReceipt, uploadInvoice } from "../../services/storage.service";
+import { getWriteActor } from "../../services/write-actor.service";
 import { downloadFile } from "../handlers/photo";
 
 export const SERVICE_SCENE_ID = "service-wizard";
@@ -143,7 +144,8 @@ async function stepHandleName(ctx: KakebotContext): Promise<void> {
     return;
   }
   const telegramUserId = ctx.from?.id.toString() ?? "";
-  const serviceId = await createService(telegramUserId, name);
+  const actor = await getWriteActor(ctx);
+  const serviceId = await createService({ telegramUserId, ...actor, name });
   const state = ctx.wizard.state as ServiceWizardState;
   state.serviceId = serviceId;
   state.serviceName = name;
@@ -262,8 +264,10 @@ async function stepHandleAmount(ctx: KakebotContext): Promise<void> {
   const dueDate = buildDueDate(parseInt(year, 10), parseInt(month, 10), dueDay as number);
 
   try {
+    const actor = await getWriteActor(ctx);
     const installmentId = await saveInstallment({
       telegramUserId,
+      ...actor,
       serviceId,
       serviceName,
       amount,

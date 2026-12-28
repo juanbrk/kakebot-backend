@@ -2,6 +2,7 @@ import { Scenes, Markup } from "telegraf";
 import { KakebotContext, BulkWizardState } from "../../types/telegraf-context.types";
 import { BulkExpenseEntry } from "../../types/expense.types";
 import { saveBulkExpenses } from "../../services/expense.service";
+import { getWriteActor } from "../../services/write-actor.service";
 import { buildBulkConfirmText, buildBulkSummaryText } from "../../helpers/bulk-parse";
 import { log } from "../../helpers/logger";
 
@@ -73,7 +74,8 @@ async function handleConfirm(ctx: KakebotContext): Promise<void> {
   const expenses = state.bulkExpenses as BulkExpenseEntry[];
 
   try {
-    await saveBulkExpenses(telegramUserId, expenses);
+    const actor = await getWriteActor(ctx);
+    await saveBulkExpenses({ telegramUserId, ...actor, expenses });
     await ctx.reply(buildBulkSummaryText(expenses));
     await ctx.scene.leave();
   } catch (error) {

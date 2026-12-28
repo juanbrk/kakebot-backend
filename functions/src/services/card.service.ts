@@ -52,16 +52,25 @@ export async function getCardById(cardId: string): Promise<CreditCard | null> {
 }
 
 /**
- * Creates a new credit card document.
+ * Creates a credit card owned by the actor's family.
  *
- * @param {CreateCardParams} params
+ * @param {CreateCardParams} params - Owner, actor and card data
  * @return {Promise<string>} New Firestore document ID
  */
-export async function createCard(params: CreateCardParams): Promise<string> {
-  const { telegramUserId, lastFourDigits, bank, processor, expiryMonth, expiryYear } = params;
-
+export async function createCard({
+  telegramUserId,
+  familyId,
+  createdByUserId,
+  lastFourDigits,
+  bank,
+  processor,
+  expiryMonth,
+  expiryYear,
+}: CreateCardParams): Promise<string> {
   const docRef = await getDb().collection("credit_cards").add({
     telegramUserId,
+    familyId,
+    createdByUserId,
     lastFourDigits,
     bank,
     processor,
@@ -145,19 +154,28 @@ export async function getStatementsByUserAndMonth(
 }
 
 /**
- * Creates a new card statement document.
+ * Creates a card statement owned by the actor's family.
  *
- * @param {CreateStatementParams} params
+ * @param {CreateStatementParams} params - Card, owner, actor and statement data
  * @return {Promise<string>} New Firestore document ID
  */
-export async function createStatement(params: CreateStatementParams): Promise<string> {
-  const { cardId, telegramUserId, month, amountARS, amountUSD, dueDate } = params;
-
+export async function createStatement({
+  cardId,
+  telegramUserId,
+  familyId,
+  createdByUserId,
+  month,
+  amountARS,
+  amountUSD,
+  dueDate,
+}: CreateStatementParams): Promise<string> {
   const docRef = await getDb()
     .collection("card_statements")
     .add({
       cardId,
       telegramUserId,
+      familyId,
+      createdByUserId,
       month,
       amountARS,
       amountUSD,

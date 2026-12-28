@@ -1,9 +1,18 @@
 import { ServiceInstallment } from "../shared/types/service.types";
+import { WriteActor } from "./family.types";
+
+/**
+ * Parameters for createService.
+ */
+export interface CreateServiceParams extends WriteActor {
+  telegramUserId: string;
+  name: string;
+}
 
 /**
  * Parameters for saving a service installment.
  */
-export interface SaveInstallmentParams {
+export interface SaveInstallmentParams extends WriteActor {
   telegramUserId: string;
   serviceId: string;
   serviceName: string;

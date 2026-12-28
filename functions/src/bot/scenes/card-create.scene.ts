@@ -12,6 +12,7 @@ import {
   buildCardStmtAfterCreateKeyboard,
 } from "../keyboards/card";
 import { createCard } from "../../services/card.service";
+import { getWriteActor } from "../../services/write-actor.service";
 
 export const CARD_CREATE_SCENE_ID = "card-create-wizard";
 
@@ -190,8 +191,10 @@ async function handleConfirm(ctx: KakebotContext): Promise<void> {
 
   let cardId: string;
   try {
+    const actor = await getWriteActor(ctx);
     cardId = await createCard({
       telegramUserId,
+      ...actor,
       lastFourDigits: state.lastFourDigits!,
       bank: state.bank!,
       processor: state.processor!,

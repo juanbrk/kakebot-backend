@@ -1,9 +1,10 @@
 import { CategorizeWizardState } from "./telegraf-context.types";
+import { WriteActor } from "./family.types";
 
 /**
  * Parameters for assigning a category to a normalized description.
  */
-export interface AssignCategoryParams {
+export interface AssignCategoryParams extends WriteActor {
   telegramUserId: string;
   normalizedDesc: string;
   displayName: string;

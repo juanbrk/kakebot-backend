@@ -10,6 +10,7 @@ import {
   buildIncomeCurrencyKeyboard,
 } from "../keyboards/income";
 import { saveIncome } from "../../services/income.service";
+import { getWriteActor } from "../../services/write-actor.service";
 import { IncomeCurrency } from "../../shared/types/income.types";
 import { editOrReply, replyOrEdit } from "../../helpers/telegram";
 
@@ -166,7 +167,8 @@ async function handleConfirm(ctx: KakebotContext): Promise<void> {
   const incomeDate = state.reportMonth ? buildBackdatedTimestamp(state.reportMonth) : undefined;
 
   try {
-    await saveIncome({ telegramUserId, amount, currency, reason, date: incomeDate });
+    const actor = await getWriteActor(ctx);
+    await saveIncome({ telegramUserId, ...actor, amount, currency, reason, date: incomeDate });
     await editOrReply(
       ctx,
       `✅ <b>Ingreso registrado</b>: ${escapeHtml(reason)}  ${formatIncomeAmount(amount, currency)}`,

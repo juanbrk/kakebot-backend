@@ -15,12 +15,16 @@ import { Tax, TaxInstallment } from "../shared/types/tax.types";
  */
 export async function createTax({
   telegramUserId,
+  familyId,
+  createdByUserId,
   name,
   paymentMethod,
 }: CreateTaxParams): Promise<string> {
   const normalizedName = name.toLowerCase().trim();
   const data: Record<string, unknown> = {
     telegramUserId,
+    familyId,
+    createdByUserId,
     name,
     normalizedName,
     createdAt: admin.firestore.Timestamp.now(),
@@ -111,6 +115,8 @@ export async function getTaxById(taxId: string): Promise<Tax | null> {
  */
 export async function saveTaxInstallment({
   telegramUserId,
+  familyId,
+  createdByUserId,
   taxId,
   taxName,
   amount,
@@ -121,6 +127,8 @@ export async function saveTaxInstallment({
     .collection("tax_installments")
     .add({
       telegramUserId,
+      familyId,
+      createdByUserId,
       taxId,
       taxName,
       amount,

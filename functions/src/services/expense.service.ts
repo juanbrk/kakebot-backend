@@ -1,5 +1,5 @@
 import * as admin from "firebase-admin";
-import { BulkExpenseEntry, SaveExpenseParams } from "../types/expense.types";
+import { SaveBulkExpensesParams, SaveExpenseParams } from "../types/expense.types";
 import { getDb } from "./db";
 
 /**
@@ -9,6 +9,8 @@ import { getDb } from "./db";
  */
 export async function saveExpense({
   telegramUserId,
+  familyId,
+  createdByUserId,
   description,
   amount,
   date,
@@ -28,6 +30,8 @@ export async function saveExpense({
 
   await getDb().collection("expenses").add({
     telegramUserId,
+    familyId,
+    createdByUserId,
     description,
     normalizedDesc,
     amount,
@@ -39,10 +43,18 @@ export async function saveExpense({
   return categoryId;
 }
 
-export async function saveBulkExpenses(
-  telegramUserId: string,
-  expenses: BulkExpenseEntry[]
-): Promise<void> {
+/**
+ * Saves several expenses of one user in a single batch.
+ *
+ * @param {SaveBulkExpensesParams} params - Owner, actor and the expenses to save
+ * @return {Promise<void>}
+ */
+export async function saveBulkExpenses({
+  telegramUserId,
+  familyId,
+  createdByUserId,
+  expenses,
+}: SaveBulkExpensesParams): Promise<void> {
   const mappingsSnapshot = await getDb()
     .collection("subcategory_mappings")
     .where("telegramUserId", "==", telegramUserId)
@@ -64,6 +76,8 @@ export async function saveBulkExpenses(
 
     batch.set(expensesRef.doc(), {
       telegramUserId,
+      familyId,
+      createdByUserId,
       description: entry.description,
       normalizedDesc,
       amount: entry.amount,

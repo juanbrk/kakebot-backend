@@ -10,6 +10,7 @@ import {
   advanceOrFinish,
   handleNewCategoryInput,
 } from "../../services/category.service";
+import { getWriteActor } from "../../services/write-actor.service";
 import {
   buildCategoryKeyboard,
   buildExpensePromptText,
@@ -34,7 +35,7 @@ const NEW_CATEGORY_STEP = 2;
  * @param {string} telegramUserId - Telegram user ID.
  * @return {Promise<object|null>} Grouped expense data keyed by normalizedDesc, or null.
  */
-async function loadUncategorizedGroups(
+async function getUncategorizedGroups(
   telegramUserId: string,
 ): Promise<Record<string, { displayName: string; totalAmount: number }> | null> {
   const snapshot = await getDb()
@@ -70,7 +71,7 @@ async function stepInit(ctx: KakebotContext): Promise<void> {
 
   let groupedDescs: Record<string, { displayName: string; totalAmount: number }> | null = null;
   try {
-    groupedDescs = await loadUncategorizedGroups(telegramUserId);
+    groupedDescs = await getUncategorizedGroups(telegramUserId);
   } catch (error) {
     log.error("Error loading uncategorized expenses", error, {
       module: "categorize.scene",
@@ -139,7 +140,7 @@ async function stepGuardCategorizing(ctx: KakebotContext): Promise<void> {
   if (!messageText) return;
 
   if (messageText.toLowerCase() === "omitir") {
-    await skipCurrentItem(ctx);
+    await handleSkipCurrentItem(ctx);
     return;
   }
 
@@ -218,8 +219,10 @@ async function handleCatSel(ctx: KakebotContext): Promise<void> {
     : categoryId;
 
   try {
+    const actor = await getWriteActor(ctx);
     await assignCategoryToDesc({
       telegramUserId,
+      ...actor,
       normalizedDesc: state.currentDesc,
       displayName: state.currentDisplayName,
       categoryId,
@@ -309,7 +312,7 @@ async function handleCatCancel(ctx: KakebotContext): Promise<void> {
  *
  * @param {KakebotContext} ctx - Telegraf context.
  */
-async function skipCurrentItem(ctx: KakebotContext): Promise<void> {
+async function handleSkipCurrentItem(ctx: KakebotContext): Promise<void> {
   const state = ctx.wizard.state as CategorizeWizardState;
 
   const nextPendingDescs = state.pendingDescs.slice(1);
@@ -343,7 +346,7 @@ async function skipCurrentItem(ctx: KakebotContext): Promise<void> {
  */
 async function handleCatSkip(ctx: KakebotContext): Promise<void> {
   await ctx.answerCbQuery();
-  await skipCurrentItem(ctx);
+  await handleSkipCurrentItem(ctx);
 }
 
 /**

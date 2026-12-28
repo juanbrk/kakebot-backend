@@ -15,6 +15,7 @@ import {
   saveInstallment,
 } from "../../services/service.service";
 import { uploadInvoice, uploadReceipt } from "../../services/storage.service";
+import { getWriteActor } from "../../services/write-actor.service";
 import { downloadFile } from "../handlers/photo";
 import { buildDueDate, escapeHtml, getDaysInMonth, getMonthLabel } from "../../helpers/format";
 import { getUpcomingMonths } from "../../helpers/period";
@@ -309,7 +310,8 @@ async function stepHandleName(ctx: KakebotContext): Promise<void> {
   }
 
   try {
-    const serviceId = await createService(telegramUserId, name);
+    const actor = await getWriteActor(ctx);
+    const serviceId = await createService({ telegramUserId, ...actor, name });
     state.serviceId = serviceId;
     state.serviceName = name;
     state.isNewService = true;
@@ -416,8 +418,10 @@ async function stepHandleAmount(ctx: KakebotContext): Promise<void> {
     const [year, month] = state.selectedMonth.split("-");
     const dueDate = buildDueDate(parseInt(year, 10), parseInt(month, 10), day);
 
+    const actor = await getWriteActor(ctx);
     const installmentId = await saveInstallment({
       telegramUserId,
+      ...actor,
       serviceId: state.serviceId,
       serviceName: state.serviceName,
       amount,

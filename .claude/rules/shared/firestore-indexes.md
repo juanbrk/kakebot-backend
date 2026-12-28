@@ -70,6 +70,26 @@ Benefits:
 
 ⚠️ Do NOT create indexes manually in Firebase Console — they won't be tracked in git.
 
+### Permiso de la cuenta del CI para crear índices
+
+`deploy-indexes.yml` corre como `firebase-adminsdk-fbsvc@kakebot-972c2.iam.gserviceaccount.com`.
+Con solo `roles/firebase.sdkAdminServiceAgent` puede listar índices pero no crearlos: el primer
+deploy que agrega índices falla con `403 The caller does not have permission` sobre
+`datastore.indexes.create` (pasó el 2026-12-18). Con `roles/datastore.indexAdmin` alcanza.
+
+Después de dar el rol, **esperar unos minutos antes de re-ejecutar el job**: un re-run a los ~50 s
+volvió a dar 403, y a los ~4 min pasó. No es un rol faltante, es propagación de IAM. No crear un rol
+personalizado ni agregar más roles por ese segundo 403 (se hizo y sobró).
+
+Para diagnosticar un 403 sin adivinar, el audit log dice quién, qué permiso y si fue concedido:
+```bash
+gcloud logging read 'protoPayload.serviceName="firestore.googleapis.com" AND protoPayload.methodName:"CreateIndex"' \
+  --project=kakebot-972c2 --freshness=1h --limit=5 \
+  --format="yaml(timestamp,protoPayload.authenticationInfo.principalEmail,protoPayload.authorizationInfo,protoPayload.status)"
+```
+`gcloud iam roles describe` no es confiable para saber si un rol trae `datastore.indexes.*`
+(no los listó y el rol igual funcionó): probar el deploy, no leer la lista.
+
 ### `firebase.ci.json` — por qué existe un segundo archivo de config
 
 `deploy-indexes.yml` deploya con `--config firebase.ci.json`, no con `firebase.json`. Ese archivo
