@@ -13,9 +13,8 @@
 - Tests on botitio_testitoBot before deploying to kakebot
 
 ## Bot Access Control
-- Currently: bot open (no restriction yet)
-- Next step: restrict to Juan only (ID: 1183288911)
-- Future: per-user and per-family access with authentication
+- Access per user and family: only people in `users` get an answer; the flag in `app_config/access` stays closed in v1
+- Next step (T3): invite a second family member
 
 ## Currency
 - Primary: ARS (Argentine Pesos)

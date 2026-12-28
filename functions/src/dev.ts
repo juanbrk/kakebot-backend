@@ -2,6 +2,13 @@
 // Usage: npm run dev (from functions/)
 
 import * as admin from "firebase-admin";
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
+
+const CONNECTION_ATTEMPT_TIMEOUT_MS = 5000;
+
+// Node drops each connection attempt after 250 ms, about what api.telegram.org takes from
+// Argentina: the bot crashed at random with an ETIMEDOUT that carries no reason.
+setDefaultAutoSelectFamilyAttemptTimeout(CONNECTION_ATTEMPT_TIMEOUT_MS);
 
 // Point to emulators BEFORE initializing
 process.env.FIRESTORE_EMULATOR_HOST = "localhost:8080";

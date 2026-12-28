@@ -159,7 +159,8 @@ function createCard({
 - `@typescript-eslint/no-namespace` disabled (for Express type augmentation)
 
 ## Firestore
-- Collections: `expenses`, `incomes`, `usd_sales`, `services`, `service_installments`, `taxes`, `tax_installments`, `credit_cards`, `card_statements`, `categories`, `subcategory_mappings` — their document shapes live in `shared/types/` (`shared-package.md`)
+- Collections: `expenses`, `incomes`, `usd_sales`, `services`, `service_installments`, `taxes`, `tax_installments`, `credit_cards`, `card_statements`, `categories`, `subcategory_mappings`, `users`, `families` — their document shapes live in `shared/types/` (`shared-package.md`); `app_config` holds bot settings (`access`: open/closed)
+- Every new business document stores `familyId` and `createdByUserId`: the create receives a `WriteActor` from `getWriteActor(ctx)`
 - Timestamps: use `admin.firestore.Timestamp.now()`
 - Normalize strings with `.toLowerCase().trim()` for grouping keys
 - NEVER call `admin.firestore()` at module top level — use a lazy getter function

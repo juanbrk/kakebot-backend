@@ -89,6 +89,7 @@ select ENV in "Test (botitio_testitoBot)" "Prod (kakebot)" "Salir"; do
 
           "Deploy functions")
             cd "$ROOT" || exit 1
+            bash "$SCRIPT_DIR/set-webhook.sh" --check || exit 1
             firebase deploy --only functions && bash "$SCRIPT_DIR/set-webhook.sh"
             break
             ;;

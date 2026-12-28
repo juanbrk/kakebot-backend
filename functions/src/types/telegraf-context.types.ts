@@ -1,9 +1,11 @@
-import { Scenes } from "telegraf";
+import { Context, Scenes } from "telegraf";
 import { ServicePaymentMethod } from "../shared/types/service.types";
 import { BulkExpenseEntry } from "./expense.types";
 import { IncomeCurrency } from "../shared/types/income.types";
 import { PendingFileType, PendingDescEntry, SessionExpenseEntry } from "./index";
 import { CreditCardProcessor, UsdPaymentCurrency } from "../shared/types/card.types";
+import { Family } from "../shared/types/family.types";
+import { KakebotUser } from "../shared/types/user.types";
 
 /**
  * Persistent state for the income wizard, held in `ctx.wizard.state`.
@@ -237,5 +239,14 @@ export interface CardStmtWizardState {
  */
 export type KakebotWizardSession = Scenes.WizardSession<Scenes.WizardSessionData>;
 
-/** Bot context with scene + wizard capabilities enabled. */
-export type KakebotContext = Scenes.WizardContext;
+/**
+ * Bot context with scene + wizard capabilities enabled. `authMiddleware` sets `kakebotUser` and
+ * `family` before any scene or handler runs, so downstream code can rely on both.
+ */
+export interface KakebotContext extends Context {
+  session: KakebotWizardSession;
+  scene: Scenes.SceneContextScene<KakebotContext, Scenes.WizardSessionData>;
+  wizard: Scenes.WizardContextWizard<KakebotContext>;
+  kakebotUser: KakebotUser;
+  family: Family;
+}

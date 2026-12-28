@@ -25,6 +25,8 @@ escrita o deja un flujo trabado · **m** = mejora menor.
   query falla en prod y el bot responde vacío → **B**.
 - Preferir filtrar por `telegramUserId` y ordenar en JS antes que sumar un índice.
 - `admin.firestore()` nunca a nivel de módulo: siempre vía `getDb()`.
+- Todo create de un documento de negocio guarda `familyId` y `createdByUserId` desde un `WriteActor`
+  (`getWriteActor(ctx)`). Sin ellos el documento no aparece cuando las lecturas pasen a familia → **B**.
 
 ### Secrets y deploy (`hard-walls.md`, `environment-secrets.md`)
 - Si el diff agrega o lee una variable de entorno nueva: está en `scripts/.pending-secrets` y el

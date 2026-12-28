@@ -6,7 +6,8 @@ Constraints that must never be violated.
 - NEVER commit `.env` files or tokens to git
 - NEVER hardcode sensitive values (user IDs, API keys, secrets) — always use `process.env`
 - NEVER expose Telegram bot tokens in logs or responses
-- Bot must only respond to authorized user (see user-profile.md for ID)
+- Bot must only respond to people registered in `users` (`authMiddleware`); unknown senders are ignored in silence while `app_config/access` is closed
+- The webhook must reject every request without the valid Telegram secret (`shared/environment-secrets.md`)
 
 ## Deployment
 - NEVER deploy directly to kakebot production without testing on botitio_testitoBot first

@@ -1,5 +1,17 @@
 # Session Log
 
+## 2026-12-18 – 2026-12-26: Familias T1 + T2 (usuarios, familias y acceso) — código completo, falta desplegar
+
+### Completado
+- T1 (C1–C8): tipos y servicios de usuario/familia, 13 índices con `familyId` ya en prod, migración `seed` + `backfill` repetible, toda escritura nueva guarda familia y autor, y verificación de reportes contra una referencia (emulador: 7/7 meses iguales).
+- T2 (C9–C13): el acceso sale de `users`, cerrado ante cualquier falla, y el webhook rechaza pedidos sin el secreto de Telegram.
+- El QA destapó y se arregló: `categories` no se migraba (no tiene `telegramUserId`), el emulador no exportaba al cortar y el polling local se caía al azar (`workflow.md`).
+- Revisiones resueltas; `DEPLOY-FAMILIAS.md` (local, sin commitear) describe el despliegue en dos PRs, con corte en C8.
+
+### Pendiente
+- Desplegar según `DEPLOY-FAMILIAS.md`, empezando por el backup: **no mergear a `main` antes de crear el usuario de Juan en prod** (el bot lo ignoraría).
+- Al desplegar T2: probar el webhook contra Telegram real y que el bot siga igual para Juan; después, "Sync secrets".
+
 ## 2026-12-17 – 2026-12-18: Paquete compartido `@juanbrk/kakebot-shared` — completo, falta verificar post-merge
 
 ### Completado
